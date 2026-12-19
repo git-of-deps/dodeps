@@ -1,0 +1,82 @@
+{
+  "id": "./",
+  "name": "DoDeps! — Chat To-Do, Jadwal & Alarm",
+  "short_name": "DoDeps!",
+  "description": "Aplikasi chat-to-todo dengan penyusun jadwal seharian otomatis, check-in pagi/malam, dan sistem alarm berulang.",
+  "lang": "id-ID",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "categories": [
+    "productivity",
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Widget 1 Halaman",
+      "short_name": "Widget",
+      "description": "Buka dashboard widget 1 halaman penuh hari ini",
+      "url": "./index.html?view=widget"
+    },
+    {
+      "name": "Isi Form Pagi",
+      "short_name": "Form Pagi",
+      "description": "Review rencana & susun jadwal seharian",
+      "url": "./index.html?checkin=morning",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Isi Form Malam",
+      "short_name": "Form Malam",
+      "description": "Rencanakan kegiatan buat besok",
+      "url": "./index.html?checkin=evening",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Pusat Alarm",
+      "short_name": "Alarm",
+      "description": "Pasang alarm cepat & atur pengingat",
+      "url": "./index.html?open=alarm",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
