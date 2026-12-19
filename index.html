@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DoDeps! — Chat To-Do, Jadwal &amp; Alarm (PWA)</title>
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#234a56" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -28,13 +28,43 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
+              50: '#eef4ef',
+              100: '#dde7dc',
+              200: '#c1dee2',
+              300: '#a5cbd4',
+              400: '#89b9c5',
+              500: '#5f99ad',
+              600: '#417d95',
+              700: '#2f6174',
+              800: '#234a56',
+              900: '#1b3943',
+              950: '#12272e',
+            },
+            indigo: {
+              50: '#eef4ef',
+              100: '#dde7dc',
+              200: '#c1dee2',
+              300: '#a5cbd4',
+              400: '#89b9c5',
+              500: '#5f99ad',
+              600: '#417d95',
+              700: '#2f6174',
+              800: '#234a56',
+              900: '#1b3943',
+              950: '#12272e',
+            },
+            violet: {
+              50: '#eef4ef',
+              100: '#dde7dc',
+              200: '#c1dee2',
+              300: '#a5cbd4',
+              400: '#89b9c5',
+              500: '#5f99ad',
+              600: '#417d95',
+              700: '#2f6174',
+              800: '#234a56',
+              900: '#1b3943',
+              950: '#12272e',
             }
           }
         }
@@ -79,511 +109,552 @@
     .ring-bell { animation: ringShake 0.9s infinite ease-in-out; }
   </style>
 </head>
-<body class="h-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-200 selection:bg-indigo-800 overflow-hidden">
+<body class="h-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-200 selection:bg-indigo-800 overflow-hidden overflow-x-hidden">
 
-  <div class="h-full flex flex-col max-w-7xl mx-auto bg-white dark:bg-slate-900 shadow-xl border-x border-slate-200/80 dark:border-slate-800">
-    <!-- Top App Header -->
-    <header class="shrink-0 px-4 sm:px-6 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 z-20">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Custom Modern Planner Mascot SVG -->
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <div class="h-full flex flex-col max-w-7xl mx-auto bg-slate-50 dark:bg-slate-950 shadow-xl border-x border-slate-200/80 dark:border-slate-800 overflow-x-hidden">
+    <!-- Ultra-Clean Single-Row Header (v12 — no cut-off prayer pill) -->
+    <header class="shrink-0 px-3 sm:px-5 py-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 z-20">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-[#234a56] flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="16" height="18" x="4" y="3" rx="3"/>
             <path d="m8.5 10 2 2 4.5-4.5"/>
             <path d="M8.5 16h7"/>
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">DoDeps!</h1>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-              Auto Time-Planner
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Ngobrol santai otomatis jadi checklist &amp; rancangan waktu harian</p>
-        </div>
+        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">DoDeps!</h1>
       </div>
 
-      <!-- Right Action Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btnInstallPwa" type="button" title="Install DoDeps! ke layar utama HP" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Install App</span>
-        </button>
-
-        <button id="btnFocusMiniPill" type="button" title="Buka Timer Fokus yang sedang berjalan" class="hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 animate-pulse transition-colors">
+      <!-- Right Slim Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnFocusMiniPill" type="button" title="Buka Timer Fokus yang sedang berjalan" class="hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-mono font-bold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 animate-pulse transition-colors">
           <span>🎯</span>
           <span id="focusMiniPillTime">25:00</span>
         </button>
 
-        <button id="btnToggleWidgetMode" type="button" title="Buka Tampilan Widget 1 Halaman Full" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-xs transition-all">
-          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Widget Full</span>
+        <button id="btnToggleAllCards" type="button" title="Lipat atau buka semua kartu widget (mode ringkas HP)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition-colors">
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+          <span id="toggleAllCardsLabel">Ringkas</span>
         </button>
 
-        <button id="btnOpenCheckinModal" type="button" title="Buka Formulir Check-in Pagi &amp; Malam" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 transition-colors">
-          <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
-          <span class="hidden md:inline">Form Pagi/Malam</span>
-        </button>
-
-        <button id="btnReminderCenter" type="button" title="Pengaturan Reminder &amp; Tes Notifikasi Berulang" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 transition-colors">
-          <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-          <span id="reminderStatusLabel" class="hidden sm:inline">Alarm On</span>
-        </button>
-
-        <div id="headerProgressBadge" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
-          <span id="headerProgressText">0/0 selesai</span>
-        </div>
-
-        <button id="btnCopyTasks" type="button" title="Salin daftar tugas ke clipboard" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Salin List</span>
-        </button>
-
-        <button id="btnThemeToggle" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-        </button>
-
-        <button id="btnOpenGistSync" type="button" title="Sinkronisasi Cloud HP ↔ Desktop via GitHub Gist" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-colors">
+        <button id="btnOpenGistSync" type="button" title="Sinkronisasi Cloud HP ↔ Desktop via GitHub Gist" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition-colors">
           <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <i data-lucide="cloud" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
-          <span id="headerSyncLabel" class="hidden md:inline">Sync</span>
+          <span id="headerSyncLabel" class="hidden sm:inline">Sync</span>
         </button>
 
-        <button id="btnOpenResetModal" type="button" title="Kelola atau bersihkan data" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 text-slate-600 dark:text-slate-300 transition-colors">
-          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        <button id="btnOpenToolsMenu" type="button" title="Menu, Zoom, Alarm, Check-in &amp; Backup" aria-label="Buka menu pengaturan" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Menu</span>
         </button>
       </div>
     </header>
 
-    <!-- Proactive Morning / Evening Check-in Reminder Banner -->
-    <div id="checkinPromptBanner" class="shrink-0 px-4 sm:px-6 py-2.5 bg-gradient-to-r from-indigo-50 via-indigo-50/70 to-violet-50 dark:from-indigo-950/50 dark:via-slate-900 dark:to-indigo-950/40 border-b border-indigo-200/60 dark:border-indigo-900/50 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="checkinBannerIcon" class="w-7 h-7 rounded-xl bg-white dark:bg-slate-800 shadow-xs flex items-center justify-center text-sm shrink-0">🌅</span>
-        <div class="min-w-0">
-          <p id="checkinBannerTitle" class="text-xs font-bold text-slate-900 dark:text-white truncate">Pengingat Check-in Pagi: Review rencana semalam &amp; tambah kegiatan hari ini!</p>
-          <p id="checkinBannerSub" class="text-[11px] text-slate-600 dark:text-slate-400 truncate">Jadwal otomatis Pagi 07:30 &amp; Malam 21:00 · Habis diisi langsung disusunkan jadwal seharian</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnBannerMorning" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors">
-          🌅 Isi Form Pagi
-        </button>
-        <button id="btnBannerEvening" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-violet-700 hover:bg-violet-800 text-white shadow-xs transition-colors">
-          🌙 Isi Form Malam
-        </button>
-        <button id="btnDismissCheckinBanner" type="button" aria-label="Sembunyikan banner check-in" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs">✕</button>
-      </div>
+    <!-- Hidden backward-compat nodes (zero layout footprint) -->
+    <div id="checkinPromptBanner" class="hidden">
+      <span id="checkinBannerIcon"></span>
+      <p id="checkinBannerTitle"></p>
+      <p id="checkinBannerSub"></p>
+      <button id="btnBannerMorning" type="button"></button>
+      <button id="btnBannerEvening" type="button"></button>
+      <button id="btnDismissCheckinBanner" type="button"></button>
+    </div>
+    <div id="prayerTopStrip" class="hidden">
+      <span id="prayerCityLabel"></span>
+      <span id="nextPrayerCountdown"></span>
+      <div id="prayerStripPills"></div>
     </div>
 
-    <!-- Live Multi-Region Prayer Schedule Strip (Kemenag RI Criteria) -->
-    <div id="prayerTopStrip" class="shrink-0 px-4 sm:px-6 py-2 bg-slate-50/95 dark:bg-slate-900/95 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 min-w-0">
-        <button id="btnOpenPrayerModal" type="button" title="Klik untuk ganti kota/wilayah &amp; atur pengingat shalat" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 transition-colors shrink-0">
-          <span>🕌</span>
-          <span id="prayerCityLabel">Jakarta (WIB)</span>
-          <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-75"></i>
-        </button>
-        <span id="nextPrayerCountdown" class="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">Menghitung waktu shalat...</span>
-      </div>
+    <!-- SINGLE-PAGE BENTO DASHBOARD (Default Landing View — vertical scroll only) -->
+    <main id="dashboardMain" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden thin-scroll bg-[#dde7dc]/65 dark:bg-[#12272e] p-3 sm:p-5 pb-24">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
 
-      <div id="prayerStripPills" class="flex items-center gap-1.5 overflow-x-auto thin-scroll whitespace-nowrap">
-        <!-- Populated dynamically by renderPrayerUI() -->
-      </div>
-    </div>
-
-    <!-- Mobile View Switcher Tabs (< lg) -->
-    <div id="mobileTabsBar" class="lg:hidden shrink-0 px-4 py-2 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-      <div class="grid grid-cols-3 gap-1 p-1 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
-        <button id="tabBtnChat" type="button" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>Ruang Obrolan</span>
-        </button>
-        <button id="tabBtnTasks" type="button" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-          <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
-          <span>Checklist</span>
-          <span id="mobilePendingBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-600 text-white font-bold">0</span>
-        </button>
-        <button id="tabBtnWidget" type="button" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
-          <span>Widget</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- FULL-PAGE 1-SCREEN BENTO WIDGET DASHBOARD -->
-    <section id="fullWidgetView" class="hidden flex-1 min-h-0 overflow-y-auto thin-scroll bg-gradient-to-br from-slate-100 via-indigo-50/50 to-violet-50/60 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/40 p-3 sm:p-5">
-      <div class="max-w-7xl mx-auto space-y-3 sm:space-y-4">
-        <!-- Widget Top Control Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-600 text-white shadow-xs">
-              <span>✨</span>
-              <span>Mode Widget 1 Halaman</span>
-            </span>
-            <span id="widgetTodayDateLabel" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Hari Ini</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="btnWidgetFullscreen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 shadow-xs transition-colors">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
-              <span>Layar Penuh</span>
-            </button>
-            <button id="btnExitWidgetMode" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-xs transition-colors">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-              <span>Kembali ke Chat</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Bento Grid (12 cols on lg) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
-          <!-- CARD 1: Hero Live Clock, Depi Greeting & Progress Ring (5 cols) -->
-          <div class="lg:col-span-5 rounded-3xl p-5 bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-600 text-white shadow-lg shadow-indigo-600/20 flex flex-col justify-between gap-4 relative overflow-hidden">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2 mb-1">
-                  <span id="widgetDepiAvatar" class="w-7 h-7 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-xs font-extrabold">DP</span>
-                  <span id="widgetGreetingText" class="text-xs font-semibold text-indigo-100">Halo dari Depi!</span>
+        <!-- CARD 1: Hero Greeting ("Hi, Depi!"), Live Clock & Progress Ring (5 cols) -->
+        <section class="lg:col-span-5 rounded-3xl p-4 sm:p-5 bg-[#234a56] text-white shadow-md flex flex-col justify-between gap-4 min-w-0">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <button id="btnEditAssistant" type="button" title="Klik untuk ubah nama &amp; inisialmu" class="group inline-flex items-center gap-2 text-left rounded-xl py-0.5 pr-2 hover:bg-white/10 transition-colors max-w-full">
+                <span id="assistantAvatarBadge" class="w-8 h-8 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-xs font-extrabold shrink-0">DP</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span id="assistantHeaderTitle" class="text-sm sm:text-base font-extrabold truncate">Hi, Depi!</span>
+                    <i data-lucide="pencil" class="w-3 h-3 opacity-75 group-hover:opacity-100 shrink-0"></i>
+                  </div>
+                  <div id="widgetTodayDateLabel" class="text-[11px] text-indigo-100/90 truncate">Hari Ini</div>
                 </div>
-                <div id="widgetClockBig" class="font-mono text-4xl sm:text-5xl font-black tracking-tight leading-none mt-2">10:15</div>
-                <div id="widgetClockSec" class="font-mono text-xs text-indigo-100/90 mt-1">detik :00 · WIB</div>
-              </div>
-              <!-- Circular Progress Ring -->
-              <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
-                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
-                  <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="7"></circle>
-                  <circle id="widgetProgressCircle" cx="40" cy="40" r="33" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35" class="transition-all duration-500"></circle>
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="widgetProgressPct" class="text-base font-extrabold leading-none">0%</span>
-                  <span class="text-[9px] text-indigo-100 mt-0.5">Tugas</span>
-                </div>
-              </div>
+              </button>
+              <div id="widgetClockBig" class="font-mono text-4xl sm:text-5xl font-black tracking-tight leading-none mt-3">10:15</div>
+              <div id="widgetClockSec" class="font-mono text-[11px] text-indigo-100/90 mt-1">detik :00 · WIB</div>
             </div>
-            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center">
-              <div class="rounded-2xl bg-white/12 backdrop-blur px-2 py-2">
-                <div id="widgetStatTasks" class="text-sm font-extrabold">0/0</div>
-                <div class="text-[10px] text-indigo-100">Selesai</div>
-              </div>
-              <div class="rounded-2xl bg-white/12 backdrop-blur px-2 py-2">
-                <div id="widgetStatPrayers" class="text-sm font-extrabold">0/5</div>
-                <div class="text-[10px] text-indigo-100">Shalat</div>
-              </div>
-              <div class="rounded-2xl bg-white/12 backdrop-blur px-2 py-2">
-                <div id="widgetStatHabits" class="text-sm font-extrabold">0/0</div>
-                <div class="text-[10px] text-indigo-100">Habit</div>
+
+            <!-- Circular Progress Ring -->
+            <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="7"></circle>
+                <circle id="widgetProgressCircle" cx="40" cy="40" r="33" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35" class="transition-all duration-500"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="widgetProgressPct" class="text-base font-extrabold leading-none">0%</span>
+                <span class="text-[9px] text-indigo-100 mt-0.5">Tugas</span>
               </div>
             </div>
           </div>
 
-          <!-- CARD 2: Live Prayer Countdown & 1-Tap Shalat Check (7 cols) -->
-          <div class="lg:col-span-7 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-9 h-9 rounded-2xl bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 flex items-center justify-center text-lg">🕌</span>
-                <div>
-                  <div class="text-xs font-bold text-slate-900 dark:text-white">Jadwal Shalat &amp; Centang Ibadah</div>
-                  <div id="widgetNextPrayerText" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Menghitung waktu shalat...</div>
-                </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center">
+            <div class="rounded-2xl bg-[#417d95] px-2 py-2">
+              <div id="widgetStatTasks" class="text-sm font-extrabold">0/0</div>
+              <div class="text-[10px] text-[#dde7dc]">Selesai</div>
+            </div>
+            <div class="rounded-2xl bg-[#417d95] px-2 py-2">
+              <div id="widgetStatPrayers" class="text-sm font-extrabold">0/5</div>
+              <div class="text-[10px] text-[#dde7dc]">Shalat</div>
+            </div>
+            <div class="rounded-2xl bg-[#417d95] px-2 py-2">
+              <div id="widgetStatHabits" class="text-sm font-extrabold">0/0</div>
+              <div class="text-[10px] text-[#dde7dc]">Habit</div>
+            </div>
+          </div>
+          <span id="widgetDepiAvatar" class="hidden"></span>
+          <span id="widgetGreetingText" class="hidden"></span>
+        </section>
+
+        <!-- CARD 2: Jadwal Shalat 5 Waktu & 1-Tap Centang (7 cols) -->
+        <section class="lg:col-span-7 rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-2xl bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] flex items-center justify-center text-lg shrink-0">🕌</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Jadwal Shalat &amp; Centang Ibadah</div>
+                <div id="widgetNextPrayerText" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 truncate">Menghitung waktu shalat...</div>
               </div>
-              <button id="btnWidgetChangeCity" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnOpenPrayerModal" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 shrink-0">
                 <span id="widgetPrayerCityName">Jakarta (WIB)</span>
                 <i data-lucide="chevron-down" class="w-3 h-3"></i>
               </button>
+              <button type="button" data-action="toggle-card-collapse" data-card-id="prayer" title="Lipat / buka kartu Jadwal Shalat" aria-label="Lipat atau buka Jadwal Shalat" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                <i data-lucide="chevron-up" data-card-chevron="prayer" class="w-4 h-4 transition-transform duration-200"></i>
+              </button>
             </div>
+          </div>
+          <div data-card-body="prayer" class="space-y-3">
             <div id="widgetPrayerGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2">
               <!-- Populated dynamically -->
             </div>
-            <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between">
-              <span>Ketuk kartu shalat untuk menandai sudah shalat hari ini</span>
-              <span id="widgetImsakLabel" class="font-mono font-semibold text-slate-500 dark:text-slate-400">Imsak --:--</span>
+            <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between gap-2">
+              <span class="truncate">Ketuk kartu shalat untuk tandai sudah shalat</span>
+              <span id="widgetImsakLabel" class="font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">Imsak --:--</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 3: Rancangan Waktu & Checklist Utama (7 cols) -->
+        <section id="panelTasks" class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col min-w-0 overflow-hidden">
+          <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-slate-800 min-w-0">
+                <button id="btnViewSchedule" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs">
+                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+                  <span class="truncate">Rancangan Waktu</span>
+                </button>
+                <button id="btnViewChecklist" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                  <i data-lucide="check-square" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+                  <span>Checklist</span>
+                </button>
+              </div>
+              <button type="button" data-action="toggle-card-collapse" data-card-id="tasks" title="Lipat / buka Rancangan Waktu &amp; Checklist" aria-label="Lipat atau buka Rancangan Waktu" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                <i data-lucide="chevron-up" data-card-chevron="tasks" class="w-4 h-4 transition-transform duration-200"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 text-[11px] flex-wrap">
+                <span id="summaryActiveCount" class="px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold">0 aktif</span>
+                <span class="px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold"><span id="statUrgentCount">0 Penting</span></span>
+                <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold"><span id="statPercentText">0%</span></span>
+              </div>
+            </div>
+
+            <p id="summarySubtext" class="hidden"></p>
+            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div id="progressBarFill" class="h-full bg-[#417d95] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Filter Bar (shown in Checklist mode) -->
+            <div data-card-body="tasks" class="space-y-0">
+              <div id="checklistFilterBar" class="hidden pt-1 space-y-2">
+                <div id="filterPillsContainer" class="flex items-center gap-1 flex-wrap">
+                  <button type="button" data-action="set-filter" data-filter="all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors bg-slate-900 text-white dark:bg-indigo-600">Semua</button>
+                  <button type="button" data-action="set-filter" data-filter="active" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Belum Selesai</button>
+                  <button type="button" data-action="set-filter" data-filter="today" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Hari Ini</button>
+                  <button type="button" data-action="set-filter" data-filter="tomorrow" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Besok</button>
+                  <button type="button" data-action="set-filter" data-filter="high" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Penting</button>
+                  <button type="button" data-action="set-filter" data-filter="done" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Selesai</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="relative flex-1 min-w-0">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="taskSearchInput" type="text" placeholder="Cari tugas..." class="w-full min-w-0 pl-8 pr-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60" />
+                  </div>
+                  <select id="categoryFilterSelect" aria-label="Filter kategori" class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 shrink-0 focus:outline-none">
+                    <option value="all">Semua</option>
+                    <option value="Kerja">Kerja</option>
+                    <option value="Belanja">Belanja</option>
+                    <option value="Kesehatan">Kesehatan</option>
+                    <option value="Rumah">Rumah</option>
+                    <option value="Pribadi">Pribadi</option>
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- CARD 3: Embedded Pomodoro Focus Timer Widget (5 cols) -->
-          <div class="lg:col-span-5 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+          <div data-card-body="tasks">
+            <!-- Compact Quick Manual Add Bar (zero overflow) -->
+            <form id="manualTaskForm" class="px-4 sm:px-5 py-2.5 bg-slate-50/70 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 min-w-0">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+              <input id="manualTaskInput" type="text" placeholder="Tambah cepat satu kegiatan..." class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none" />
+              <button id="btnManualAdd" type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shrink-0">Tambah</button>
+            </form>
+
+            <!-- Schedule & Task List Containers -->
+            <div id="scheduleViewContainer" class="p-4 sm:px-5 space-y-3 min-w-0">
+              <!-- Populated dynamically by renderScheduleView() -->
+            </div>
+            <div id="taskListContainer" class="hidden p-4 sm:px-5 space-y-2.5 min-w-0">
+              <!-- Populated dynamically by renderTasks() -->
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN STACK (5 cols): Focus Timer + Habits Tracker + Shortcuts -->
+        <div class="lg:col-span-5 flex flex-col gap-3.5 sm:gap-4 min-w-0">
+          <!-- CARD 4: Embedded Pomodoro Focus Timer -->
+          <section class="rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3 min-w-0">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 flex items-center justify-center text-sm shrink-0">🎯</span>
+                <span class="w-8 h-8 rounded-xl bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] flex items-center justify-center text-sm shrink-0">🎯</span>
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 dark:text-white">Mode Fokus (Pomodoro)</div>
                   <div id="widgetFocusTaskLabel" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Sesi Fokus Bebas</div>
                 </div>
               </div>
-              <button id="btnWidgetOpenFocusModal" type="button" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Perbesar</button>
-            </div>
-            <div class="flex items-center justify-between gap-3 py-1">
-              <div id="widgetFocusClock" class="font-mono text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">25:00</div>
-              <div class="flex items-center gap-1.5">
-                <button id="btnWidgetFocusToggle" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors">▶ Mulai</button>
-                <button id="btnWidgetFocusReset" type="button" title="Reset timer" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs">↺</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btnWidgetOpenFocusModal" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Perbesar</button>
+                <button type="button" data-action="toggle-card-collapse" data-card-id="focus" title="Lipat / buka Mode Fokus" aria-label="Lipat atau buka Mode Fokus" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                  <i data-lucide="chevron-up" data-card-chevron="focus" class="w-4 h-4 transition-transform duration-200"></i>
+                </button>
               </div>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div id="widgetFocusBar" class="h-full bg-gradient-to-r from-rose-500 via-violet-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div data-card-body="focus" class="space-y-3">
+              <div class="flex items-center justify-between gap-3 py-1">
+                <div id="widgetFocusClock" class="font-mono text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">25:00</div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="btnWidgetFocusToggle" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors">▶ Mulai</button>
+                  <button id="btnWidgetFocusReset" type="button" title="Reset timer" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs">↺</button>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div id="widgetFocusBar" class="h-full bg-[#417d95] rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" data-action="set-focus-preset" data-minutes="25" data-mode="focus" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">25m Fokus</button>
+                <button type="button" data-action="set-focus-preset" data-minutes="50" data-mode="focus" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">50m Deep</button>
+                <button type="button" data-action="set-focus-preset" data-minutes="5" data-mode="break" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">5m Istirahat</button>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" data-action="set-focus-preset" data-minutes="25" data-mode="focus" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">25m Fokus</button>
-              <button type="button" data-action="set-focus-preset" data-minutes="50" data-mode="focus" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">50m Deep</button>
-              <button type="button" data-action="set-focus-preset" data-minutes="5" data-mode="break" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">5m Istirahat</button>
-            </div>
-          </div>
+          </section>
 
-          <!-- CARD 4: Today's Active & Upcoming Time-Blocks (7 cols) -->
-          <div class="lg:col-span-7 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+          <!-- CARD 5: Kebiasaan Harian & Streak (Inline on Dashboard — collapsible & zero overflow!) -->
+          <section class="rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3 min-w-0">
+            <div id="habitsViewContainer" class="space-y-3 min-w-0">
+              <!-- Populated dynamically by renderHabitsView() -->
+            </div>
+          </section>
+
+          <!-- CARD 8: Pengingat Khusus Obat (v15 — collapsible, flat palette) -->
+          <section class="rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3 min-w-0">
             <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold text-slate-900 dark:text-white">🗓️ Rancangan Waktu Hari Ini</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">Langsung centang atau klik Fokus di blok yang sedang berjalan</div>
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] flex items-center justify-center text-sm shrink-0">💊</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Pengingat Obat</span>
+                    <span id="medProgressBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#dde7dc] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] shrink-0">0/0</span>
+                  </div>
+                  <div id="medNextSubtext" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Belum ada jadwal obat</div>
+                </div>
               </div>
-              <button id="btnWidgetOpenTemplates" type="button" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">✨ Template Hari</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btnOpenMedModal" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#417d95] hover:bg-[#234a56] text-white transition-colors shrink-0">+ Obat</button>
+                <button type="button" data-action="toggle-card-collapse" data-card-id="meds" title="Lipat / buka Pengingat Obat" aria-label="Lipat atau buka Pengingat Obat" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                  <i data-lucide="chevron-up" data-card-chevron="meds" class="w-4 h-4 transition-transform duration-200"></i>
+                </button>
+              </div>
             </div>
-            <div id="widgetScheduleList" class="space-y-2 max-h-56 overflow-y-auto thin-scroll pr-1">
-              <!-- Populated dynamically -->
+            <div data-card-body="meds" id="medsViewContainer" class="space-y-2 min-w-0">
+              <!-- Populated dynamically by renderMedsView() -->
             </div>
-          </div>
+          </section>
 
-          <!-- CARD 5: Daily Habits & Streak Strip (7 cols) -->
-          <div class="lg:col-span-7 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+          <!-- CARD 9: Catatan Haid & Siklus (v15 — collapsible, flat palette) -->
+          <section class="rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col gap-3 min-w-0">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-slate-900 dark:text-white">🔥 Kebiasaan Harian &amp; Streak</div>
-              <button id="btnWidgetGoHabits" type="button" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Kelola Habit →</button>
-            </div>
-            <div id="widgetHabitsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- CARD 6: Quick Add Task + Shortcut Actions (5 cols) -->
-          <div class="lg:col-span-5 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold text-slate-900 dark:text-white mb-2">⚡ Tambah Cepat &amp; Pintasan</div>
-              <form id="widgetQuickAddForm" class="flex items-center gap-2">
-                <input id="widgetQuickAddInput" type="text" placeholder="Ketik tugas cepat (misal: Jam 4 beli buah)..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">+</button>
-              </form>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button id="btnWidgetRecap" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800/60 text-left">🌙 Rekap &amp; Carryover</button>
-              <button id="btnWidgetAlarm" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 text-left">⏰ Pusat Alarm</button>
-              <button id="btnWidgetMorning" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 text-left">🌅 Check-in Pagi</button>
-              <button id="btnWidgetBackup" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-left">☁️ Sync GitHub</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Split Workspace -->
-    <main id="mainWorkspace" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-
-      <!-- LEFT PANEL: Chat Room -->
-      <section id="panelChat" class="lg:col-span-5 xl:col-span-5 flex flex-col min-h-0 border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 chat-wallpaper">
-        <!-- Assistant Subheader -->
-        <div class="shrink-0 px-4 py-2.5 bg-white/85 dark:bg-slate-900/85 backdrop-blur border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
-          <button id="btnEditAssistant" type="button" title="Klik untuk ubah nama &amp; inisial asisten chat" class="group flex items-center gap-2.5 text-left rounded-xl p-1 -ml-1 hover:bg-indigo-50/80 dark:hover:bg-slate-800/80 transition-colors min-w-0">
-            <div class="relative shrink-0">
-              <div id="assistantAvatarBadge" class="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-bold text-xs">
-                DP
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-[#dde7dc] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] flex items-center justify-center text-sm shrink-0">🩸</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Catatan Haid</span>
+                    <span id="periodStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] shrink-0">Siklus 28h</span>
+                  </div>
+                  <div id="periodNextSubtext" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Belum ada catatan siklus</div>
+                </div>
               </div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-2 ring-white dark:ring-slate-900"></span>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
-                <span id="assistantHeaderTitle" class="truncate">Depi · Teman Catatmu</span>
-                <i data-lucide="pencil" class="w-3 h-3 text-indigo-500 opacity-75 group-hover:opacity-100 shrink-0"></i>
-              </div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Ketik beberapa rencana sekaligus, otomatis dipecah!</div>
-            </div>
-          </button>
-          <button id="btnToggleTips" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-lg text-indigo-700 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 hover:bg-indigo-900/60 transition-colors">
-            Contoh Chat
-          </button>
-        </div>
-
-        <!-- Collapsible Quick Prompt Chips -->
-        <div id="quickPromptsDrawer" class="shrink-0 px-3.5 py-2 bg-indigo-50/70 dark:bg-indigo-950/25 border-b border-indigo-100 dark:border-indigo-900/40">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-indigo-800 dark:text-indigo-300">Coba klik contoh chat:</span>
-            <button id="btnHidePrompts" type="button" aria-label="Tutup contoh" class="text-indigo-700/70 dark:text-indigo-400 hover:text-indigo-900 text-xs px-1">✕</button>
-          </div>
-          <div id="quickPromptList" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-0.5 whitespace-nowrap">
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Ganti wilayah shalat ke Boyolali" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-violet-600 text-white hover:bg-violet-700 border border-violet-600 shadow-sm font-medium transition-colors">
-              🕌 "Ganti wilayah shalat ke Boyolali"
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Pasang alarm 1 menit lagi minum air putih" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-rose-600 text-white hover:bg-rose-700 border border-rose-600 shadow-sm font-medium transition-colors">
-              ⏰ "Pasang alarm 1 menit lagi minum air putih"
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Tiap hari jam 7 pagi minum vitamin ingetin ulang tiap 10 menit" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-amber-500 text-white hover:bg-amber-600 border border-amber-500 shadow-sm font-medium transition-colors">
-              🔔 "Tiap hari jam 7 pagi minum vitamin ingetin tiap 10 menit"
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Buatkan rancangan waktu hari ini" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 border border-indigo-600 shadow-sm font-medium transition-colors">
-              ✨ "Buatkan rancangan waktu hari ini"
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Besok jam 9 pagi meeting produk, siangnya beli kopi susu, sore lari 30 menit" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-600 hover:text-white hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-indigo-200/80 dark:border-slate-700 shadow-sm transition-colors">
-              "Besok jam 9 pagi meeting produk, siangnya beli kopi..."
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Penting! Malam ini jam 8 bayar tagihan listrik sama kirim invoice klien" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-600 hover:text-white hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-indigo-200/80 dark:border-slate-700 shadow-sm transition-colors">
-              "Penting! Malam ini jam 8 bayar listrik..."
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Udah beres beli kopi" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-600 hover:text-white hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-indigo-200/80 dark:border-slate-700 shadow-sm transition-colors">
-              "Udah beres beli kopi" (Centang via chat)
-            </button>
-            <button type="button" data-action="quick-prompt" style="flex-shrink:0" data-prompt="Cek sisa tugasku sekarang" class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-indigo-600 hover:text-white hover:bg-indigo-600 text-slate-700 dark:text-slate-200 border border-indigo-200/80 dark:border-slate-700 shadow-sm transition-colors">
-              "Cek sisa tugasku sekarang"
-            </button>
-          </div>
-        </div>
-
-        <!-- Scrollable Chat Messages Feed -->
-        <div id="chatFeed" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-4 space-y-3.5">
-          <!-- Populated dynamically by renderChat() -->
-        </div>
-
-        <!-- Live Detection Preview Bar (shows while typing) -->
-        <div id="livePreviewBar" class="hidden shrink-0 px-4 py-1.5 bg-indigo-50/90 dark:bg-indigo-950/60 border-t border-indigo-200/60 dark:border-indigo-900/50 text-[11px] text-indigo-800 dark:text-indigo-300 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 truncate">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 text-indigo-600 dark:text-indigo-400"></i>
-            <span id="livePreviewText" class="truncate font-medium">Terdeteksi 1 calon tugas</span>
-          </div>
-          <span class="text-[10px] text-indigo-600/80 dark:text-indigo-400/80 shrink-0">Enter untuk kirim</span>
-        </div>
-
-        <!-- Chat Composer Footer -->
-        <form id="chatForm" class="shrink-0 p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-          <div class="flex items-end gap-2">
-            <button id="btnVoiceInput" type="button" title="Dikte suara (Bahasa Indonesia)" aria-label="Input suara" class="shrink-0 p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-            </button>
-
-            <div class="flex-1 relative">
-              <textarea
-                id="chatInput"
-                rows="1"
-                placeholder="Tulis obrolanmu... (misal: Besok jam 9 rapat, sore lari)"
-                class="w-full resize-none overflow-y-auto max-h-28 py-2.5 px-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm leading-5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/70 border border-transparent focus:bg-white dark:focus:bg-slate-800 transition-all"
-              ></textarea>
-            </div>
-
-            <button id="btnSendChat" type="submit" aria-label="Kirim pesan" class="shrink-0 p-2.5 px-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-medium text-sm shadow-sm shadow-indigo-600/20 flex items-center gap-1.5 transition-all">
-              <span class="hidden sm:inline text-xs font-semibold">Kirim</span>
-              <i data-lucide="send" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- RIGHT PANEL: Smart Checklist -->
-      <section id="panelTasks" class="hidden lg:flex lg:col-span-7 xl:col-span-7 flex-col min-h-0 bg-white dark:bg-slate-900">
-        <!-- Progress & Summary Card -->
-        <div class="shrink-0 p-4 sm:px-6 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/20">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <div class="inline-flex p-1 rounded-xl bg-slate-200/75 dark:bg-slate-800 flex-wrap">
-                <button id="btnViewChecklist" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs">
-                  <i data-lucide="check-square" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
-                  <span>Checklist</span>
-                </button>
-                <button id="btnViewSchedule" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
-                  <span>Rancangan Waktu</span>
-                </button>
-                <button id="btnViewHabits" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                  <i data-lucide="flame" class="w-3.5 h-3.5 text-violet-600 dark:text-violet-400"></i>
-                  <span>Ibadah &amp; Habit</span>
-                </button>
-              </div>
-              <button id="btnOpenTemplateModal" type="button" title="Terapkan atau simpan template hari sekali klik" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800/60 transition-colors">
-                <span>✨ Template</span>
+              <button type="button" data-action="toggle-card-collapse" data-card-id="period" title="Lipat / buka Catatan Haid" aria-label="Lipat atau buka Catatan Haid" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                <i data-lucide="chevron-up" data-card-chevron="period" class="w-4 h-4 transition-transform duration-200"></i>
               </button>
-              <span id="summaryActiveCount" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 font-semibold">0 aktif</span>
             </div>
-
-            <!-- Stats Pills -->
-            <div class="flex items-center gap-2 text-xs">
-              <div class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/50 font-medium flex items-center gap-1">
-                <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-                <span id="statUrgentCount">0 Penting</span>
-              </div>
-              <div class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50 font-medium flex items-center gap-1">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                <span id="statPercentText">0%</span>
-              </div>
+            <div data-card-body="period" id="periodViewContainer" class="space-y-2.5 min-w-0">
+              <!-- Populated dynamically by renderPeriodView() -->
             </div>
-          </div>
+          </section>
 
-          <p id="summarySubtext" class="text-xs text-slate-500 dark:text-slate-400 mb-2">Semua tugas &amp; blok waktu tersinkron otomatis dari obrolanmu</p>
-          <!-- Progress Bar -->
-          <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-            <div id="progressBarFill" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <!-- Filter Tabs & Search Row -->
-          <div id="checklistFilterBar" class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div id="filterPillsContainer" class="flex items-center gap-1 flex-wrap">
-              <button type="button" data-action="set-filter" data-filter="all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors bg-slate-900 text-white dark:bg-indigo-600">Semua</button>
-              <button type="button" data-action="set-filter" data-filter="active" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">Belum Selesai</button>
-              <button type="button" data-action="set-filter" data-filter="today" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">Hari Ini</button>
-              <button type="button" data-action="set-filter" data-filter="tomorrow" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">Besok</button>
-              <button type="button" data-action="set-filter" data-filter="high" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">Penting</button>
-              <button type="button" data-action="set-filter" data-filter="done" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">Selesai</button>
+          <!-- CARD 6: Pintasan Cepat -->
+          <section class="rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm min-w-0 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-slate-900 dark:text-white">⚡ Pintasan Cepat</div>
+              <button type="button" data-action="toggle-card-collapse" data-card-id="shortcuts" title="Lipat / buka Pintasan Cepat" aria-label="Lipat atau buka Pintasan Cepat" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                <i data-lucide="chevron-up" data-card-chevron="shortcuts" class="w-4 h-4 transition-transform duration-200"></i>
+              </button>
             </div>
-
-            <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-[170px]">
-              <div class="relative flex-1">
-                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input
-                  id="taskSearchInput"
-                  type="text"
-                  placeholder="Cari atau filter..."
-                  class="w-full pl-8 pr-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
-                />
-              </div>
-              <select id="categoryFilterSelect" aria-label="Filter kategori" class="py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
-                <option value="all"> Semua Kategori</option>
-                <option value="Kerja">Kerja</option>
-                <option value="Belanja">Belanja</option>
-                <option value="Kesehatan">Kesehatan</option>
-                <option value="Rumah">Rumah</option>
-                <option value="Pribadi">Pribadi</option>
-              </select>
+            <div data-card-body="shortcuts" class="grid grid-cols-2 gap-2">
+              <button id="btnWidgetMorning" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc] border border-[#89b9c5]/50 dark:border-[#2f6174] text-left truncate transition-colors">🌅 Check-in Pagi</button>
+              <button id="btnWidgetRecap" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#c1dee2] hover:bg-[#89b9c5]/70 dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc] border border-[#89b9c5]/60 dark:border-[#2f6174] text-left truncate transition-colors">🌙 Rekap &amp; Carryover</button>
+              <button id="btnWidgetOpenTemplates" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#c1dee2] hover:bg-[#89b9c5]/70 dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc] border border-[#89b9c5]/60 dark:border-[#2f6174] text-left truncate transition-colors">✨ Template Hari</button>
+              <button id="btnWidgetAlarm" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc] border border-[#89b9c5]/50 dark:border-[#2f6174] text-left truncate transition-colors">⏰ Pusat Alarm</button>
             </div>
-          </div>
+          </section>
+
+          <!-- CARD 7: Lampiran & Catatan Terakhir (shows only when user has sent attachments) -->
+          <section id="recentAttachmentsCard" class="hidden rounded-3xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm min-w-0 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-slate-900 dark:text-white">📎 Lampiran &amp; Catatan</div>
+              <button type="button" data-action="toggle-card-collapse" data-card-id="attachments" title="Lipat / buka Lampiran" aria-label="Lipat atau buka Lampiran" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">
+                <i data-lucide="chevron-up" data-card-chevron="attachments" class="w-4 h-4 transition-transform duration-200"></i>
+              </button>
+            </div>
+            <div data-card-body="attachments">
+              <div id="recentAttachmentsList" class="space-y-2"></div>
+            </div>
+          </section>
         </div>
 
-        <!-- Quick Manual Add Bar -->
-        <form id="manualTaskForm" class="shrink-0 px-4 sm:px-6 py-2.5 bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-200/70 dark:border-slate-800 flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
-          <input
-            id="manualTaskInput"
-            type="text"
-            placeholder="Tambah cepat manual di sini (misal: Beli galon sore ini)..."
-            class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
-          />
-          <button id="btnManualAdd" type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shrink-0">
-            Tambah
-          </button>
-        </form>
-
-        <!-- Scrollable Task List -->
-        <div id="taskListContainer" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-4 sm:px-6 space-y-2.5">
-          <!-- Populated dynamically by renderTasks() -->
-        </div>
-
-        <!-- Scrollable Time-Block Schedule View (Rancangan Waktu) -->
-        <div id="scheduleViewContainer" class="hidden flex-1 min-h-0 overflow-y-auto thin-scroll p-4 sm:px-6 space-y-3">
-          <!-- Populated dynamically by renderScheduleView() -->
-        </div>
-
-        <!-- Scrollable Worship & Daily Habits Tracker View -->
-        <div id="habitsViewContainer" class="hidden flex-1 min-h-0 overflow-y-auto thin-scroll p-4 sm:px-6 space-y-4">
-          <!-- Populated dynamically by renderHabitsView() -->
-        </div>
-      </section>
-
+      </div>
     </main>
+
+    <!-- Floating Action Button (+ Tambah Kegiatan via Smart Input Dialog) -->
+    <button id="fabOpenInput" type="button" title="Tambah kegiatan dengan bahasa santai" aria-label="Tambah kegiatan" class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-[#234a56] hover:bg-[#417d95] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg transition-all">
+      <i data-lucide="plus" class="w-5 h-5"></i>
+      <span>Tambah Kegiatan</span>
+    </button>
+  </div>
+
+  <!-- Smart Quick-Input Dialog Box Modal (Replaces full chat screen) -->
+  <div id="quickInputModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 animate-pop space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-base shrink-0">✨</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">Tambah Kegiatan Baru</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Tulis santai beberapa rencana sekaligus—otomatis dijadwalkan</p>
+          </div>
+        </div>
+        <button id="btnCloseQuickInput" type="button" aria-label="Tutup dialog input" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Live Detection Preview Bar -->
+      <div id="livePreviewBar" class="hidden px-3 py-1.5 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-900/50 text-[11px] text-indigo-800 dark:text-indigo-300 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 truncate">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 text-indigo-600 dark:text-indigo-400"></i>
+          <span id="livePreviewText" class="truncate font-medium">Terdeteksi 1 calon tugas</span>
+        </div>
+        <span class="text-[10px] text-indigo-600/80 dark:text-indigo-400/80 shrink-0">Enter untuk simpan</span>
+      </div>
+
+      <form id="chatForm" class="space-y-3">
+        <!-- Pending Attachment Preview -->
+        <div id="chatAttachmentPreview" class="hidden flex items-center gap-2 flex-wrap"></div>
+
+        <textarea
+          id="chatInput"
+          rows="3"
+          placeholder="Ketik catatan..."
+          class="w-full resize-none rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 p-3.5 text-sm leading-relaxed text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-800 transition-all"
+        ></textarea>
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btnAttachFile" type="button" title="Lampirkan file atau gambar" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+              <span>File</span>
+            </button>
+            <input id="chatFileInput" type="file" multiple class="hidden" />
+            <button id="btnVoiceInput" type="button" title="Dikte suara" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>Suara</span>
+            </button>
+          </div>
+
+          <button id="btnSendChat" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-600/25 transition-all">
+            <span>Simpan</span>
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Pengingat Khusus Obat (v15) -->
+  <div id="medModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 animate-pop space-y-3.5 max-h-[90vh] overflow-y-auto thin-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] flex items-center justify-center text-base shrink-0">💊</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">Tambah Pengingat Obat</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Atur jadwal minum obat &amp; alarm otomatis</p>
+          </div>
+        </div>
+        <button id="btnCloseMedModal" type="button" aria-label="Tutup modal obat" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="medForm" class="space-y-3">
+        <div>
+          <label for="medNameInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Obat / Suplemen</label>
+          <input id="medNameInput" type="text" required placeholder="Contoh: Vitamin D3, Obat Maag, Paracetamol" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="medDoseInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Dosis (opsional)</label>
+            <input id="medDoseInput" type="text" placeholder="1 tablet / 5 ml" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]" />
+          </div>
+          <div>
+            <label for="medMealSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Aturan Minum</label>
+            <select id="medMealSelect" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]">
+              <option value="Sesudah makan">Sesudah makan</option>
+              <option value="Sebelum makan">Sebelum makan</option>
+              <option value="Saat makan">Saat makan</option>
+              <option value="Bebas">Bebas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Jam Pengingat</label>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-action="add-med-preset-time" data-time="07:00" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc]">+ 07:00</button>
+            <button type="button" data-action="add-med-preset-time" data-time="12:00" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc]">+ 12:00</button>
+            <button type="button" data-action="add-med-preset-time" data-time="19:00" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc]">+ 19:00</button>
+            <button type="button" data-action="add-med-preset-time" data-time="21:00" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc]">+ 21:00</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="medCustomTimeInput" type="time" value="08:00" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white" />
+            <button id="btnAddMedCustomTime" type="button" class="px-3 py-1.5 rounded-xl bg-[#234a56] hover:bg-[#417d95] text-white text-xs font-semibold shrink-0">+ Tambah Jam</button>
+          </div>
+          <div id="medSelectedTimesList" class="flex items-center gap-1.5 flex-wrap pt-0.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#dde7dc]/60 dark:bg-[#1b3943] border border-[#89b9c5]/50 dark:border-[#2f6174] cursor-pointer">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#234a56] dark:text-white">Bunyikan Alarm Pengingat</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300">Otomatis berbunyi saat jam minum tiba</div>
+          </div>
+          <input id="medAlarmToggle" type="checkbox" checked class="w-4 h-4 accent-[#417d95] shrink-0" />
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btnCancelMedModal" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#234a56] hover:bg-[#417d95] text-white text-xs font-bold">Simpan Obat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Catat Haid & Pengaturan Siklus (v15) -->
+  <div id="periodModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 animate-pop space-y-3.5 max-h-[90vh] overflow-y-auto thin-scroll">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-[#dde7dc] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2] flex items-center justify-center text-base shrink-0">🩸</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">Catat Tanggal Haid</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Simpan riwayat siklus &amp; gejala harianmu</p>
+          </div>
+        </div>
+        <button id="btnClosePeriodModal" type="button" aria-label="Tutup modal haid" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="periodForm" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="periodStartInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Mulai</label>
+            <input id="periodStartInput" type="date" required class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]" />
+          </div>
+          <div>
+            <label for="periodEndInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Selesai (opsional)</label>
+            <input id="periodEndInput" type="date" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="periodFlowSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Intensitas</label>
+            <select id="periodFlowSelect" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]">
+              <option value="Ringan">Ringan</option>
+              <option value="Sedang" selected>Sedang</option>
+              <option value="Deras">Deras</option>
+            </select>
+          </div>
+          <div>
+            <label for="periodCycleLenInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rata-rata Siklus (hari)</label>
+            <input id="periodCycleLenInput" type="number" min="21" max="45" value="28" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Gejala (opsional)</label>
+          <div id="periodSymptomPills" class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-symptom="Kram" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors">Kram</button>
+            <button type="button" data-symptom="Lelah" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors">Lelah</button>
+            <button type="button" data-symptom="Sakit Kepala" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors">Sakit Kepala</button>
+            <button type="button" data-symptom="Pegal" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors">Pegal</button>
+            <button type="button" data-symptom="Mood Sensitif" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors">Mood Sensitif</button>
+            <button type="button" data-symptom="Kembung" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors">Kembung</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="periodNoteInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Singkat (opsional)</label>
+          <input id="periodNoteInput" type="text" placeholder="Contoh: Hari pertama agak kram, banyak minum air hangat" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#417d95]" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btnCancelPeriodModal" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#234a56] hover:bg-[#417d95] text-white text-xs font-bold">Simpan Catatan</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- In-Page Edit Task Modal -->
@@ -881,7 +952,7 @@
       <!-- Scrollable Form Body -->
       <form id="checkinForm" class="flex-1 min-h-0 overflow-y-auto thin-scroll p-5 space-y-4 text-xs">
         <!-- EVENING SECTION 0: Nightly Recap & Auto-Carryover -->
-        <div id="eveningRecapSection" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-gradient-to-br from-violet-50 to-indigo-50/70 dark:from-violet-950/40 dark:to-indigo-950/30 border border-violet-200/80 dark:border-violet-800/60">
+        <div id="eveningRecapSection" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-[#c1dee2]/40 dark:bg-[#1b3943] border border-[#89b9c5]/60 dark:border-[#2f6174]">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="font-bold text-violet-900 dark:text-violet-200">📊 Rekap Hari Ini &amp; Auto-Carryover</div>
@@ -1129,7 +1200,7 @@
   <div id="assistantModal" class="hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 animate-pop">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Ubah Profil Asisten Chat</h3>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Ubah Nama &amp; Profil Kamu</h3>
         <button id="btnCloseAssistantModal" type="button" aria-label="Tutup pengaturan asisten" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -1333,7 +1404,7 @@
         </div>
 
         <div class="grid grid-cols-1 gap-2 pt-1">
-          <button id="btnGistSmartSync" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold shadow-sm transition-all">
+          <button id="btnGistSmartSync" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#417d95] hover:bg-[#234a56] text-white font-bold shadow-sm transition-all">
             🔄 Sinkron Sekarang (Terbaru Menang)
           </button>
           <div class="grid grid-cols-2 gap-2">
@@ -1348,6 +1419,82 @@
             Putuskan Koneksi Sync di Perangkat Ini
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Menu, Tools & Settings Modal (v10) -->
+  <div id="toolsMenuModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 animate-pop text-xs space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200/80 dark:border-slate-800">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Menu &amp; Pengaturan DoDeps!</h3>
+          <div id="headerProgressBadge" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Progres hari ini: <span id="headerProgressText" class="font-bold text-indigo-600 dark:text-indigo-400">0/0 selesai</span></div>
+        </div>
+        <button id="btnCloseToolsMenu" type="button" aria-label="Tutup menu" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Zoom In / Zoom Out Scale Control (v11) -->
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+            <span>Ukuran Tampilan (Zoom)</span>
+          </span>
+          <span id="zoomPctLabel" class="font-mono text-xs font-extrabold text-indigo-600 dark:text-indigo-400">100%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnZoomOut" type="button" title="Perkecil tampilan" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 shrink-0">−</button>
+          <input id="inputZoomSlider" type="range" min="50" max="115" step="5" value="100" aria-label="Atur skala zoom tampilan" class="flex-1 accent-indigo-600 cursor-pointer" />
+          <button id="btnZoomIn" type="button" title="Perbesar tampilan" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 shrink-0">+</button>
+        </div>
+        <div class="flex items-center justify-between gap-1">
+          <button type="button" data-action="set-zoom" data-zoom="75" class="flex-1 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:border-indigo-400">75%</button>
+          <button type="button" data-action="set-zoom" data-zoom="85" class="flex-1 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:border-indigo-400">85%</button>
+          <button type="button" data-action="set-zoom" data-zoom="90" class="flex-1 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-300 hover:border-indigo-400">90%</button>
+          <button type="button" data-action="set-zoom" data-zoom="100" class="flex-1 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-[10px] font-bold text-indigo-700 dark:text-indigo-300">100%</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <button id="btnInstallPwa" type="button" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-[#417d95] hover:bg-[#234a56] text-white font-bold transition-all">
+          <span class="flex items-center gap-2.5"><i data-lucide="download" class="w-4 h-4"></i><span>Install DoDeps! ke Layar Utama HP</span></span>
+          <span class="text-xs opacity-90">→</span>
+        </button>
+        <button id="btnOpenCheckinModal" type="button" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800/80 dark:hover:bg-indigo-950/50 text-slate-800 dark:text-slate-100 font-semibold transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i><span>Form Check-in Pagi / Malam &amp; Rekap</span></span>
+          <span class="text-[10px] text-slate-400">07:30 · 21:00</span>
+        </button>
+
+        <button id="btnReminderCenter" type="button" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800/80 dark:hover:bg-indigo-950/50 text-slate-800 dark:text-slate-100 font-semibold transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="bell-ring" class="w-4 h-4 text-rose-500"></i><span>Pusat Alarm &amp; Notif Berulang</span></span>
+          <span id="reminderStatusLabel" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Alarm On</span>
+        </button>
+
+        <button id="btnOpenTemplateModal" type="button" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800/80 dark:hover:bg-indigo-950/50 text-slate-800 dark:text-slate-100 font-semibold transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 text-violet-600 dark:text-violet-400"></i><span>Template Hari Sekali Klik</span></span>
+          <span class="text-[10px] text-slate-400">Rutin</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-1.5 pt-1">
+          <button id="btnCopyTasks" type="button" class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin List</span>
+          </button>
+
+          <button id="btnThemeToggle" type="button" class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-colors">
+            <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden"></i>
+            <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+            <span>Ganti Tema</span>
+          </button>
+        </div>
+
+        <button id="btnOpenResetModal" type="button" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-rose-50 dark:bg-slate-800/80 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 font-semibold transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="database" class="w-4 h-4 text-slate-500"></i><span>Backup JSON, Restore &amp; Reset</span></span>
+          <span class="text-[10px] text-slate-400">Data</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1472,7 +1619,7 @@
           filter: 'all',
           categoryFilter: 'all',
           searchQuery: '',
-          showPrompts: true,
+          showPrompts: false,
           remindersEnabled: true,
           soundEnabled: true,
           alarmTone: 'classic',
@@ -1484,7 +1631,7 @@
           eveningCheckinTime: '21:00',
           dayStartTime: '08:00',
           protectLunchBreak: true,
-          showCheckinBanner: true,
+          showCheckinBanner: false,
           checkinMode: 'morning',
           lastMorningCheckinDate: '',
           lastEveningCheckinDate: '',
@@ -1564,7 +1711,7 @@
             {
               id: 'm_welcome',
               sender: 'bot',
-              text: 'Halo, kenalin aku Depi di DoDeps! Ceritain aja rencanamu pakai bahasa ngobrol santai—aku bakal pecah otomatis jadi Checklist sekaligus menyusun Rancangan Waktu seharian. (Klik namaku di atas kalau mau ganti nama & inisialku ya!)',
+              text: 'Halo! Tulis rencanamu di sini—otomatis dipecah jadi Checklist & Rancangan Waktu harian.',
               time: '08:15',
               taskIds: [],
               undone: false
@@ -2332,26 +2479,7 @@
       }
 
       function applyMobileTabs() {
-        const panelChat = document.getElementById('panelChat');
-        const panelTasks = document.getElementById('panelTasks');
-        const tabBtnChat = document.getElementById('tabBtnChat');
-        const tabBtnTasks = document.getElementById('tabBtnTasks');
-
-        if (state.activeTab === 'tasks') {
-          panelChat.classList.add('hidden', 'lg:flex');
-          panelTasks.classList.remove('hidden');
-          panelTasks.classList.add('flex');
-
-          tabBtnTasks.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm';
-          tabBtnChat.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-        } else {
-          panelChat.classList.remove('hidden');
-          panelChat.classList.add('flex');
-          panelTasks.classList.add('hidden', 'lg:flex');
-
-          tabBtnChat.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm';
-          tabBtnTasks.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-        }
+        // Single-page dashboard in v12: all sections visible on one page
       }
 
       function buildSlotLookupMap() {
@@ -2372,17 +2500,51 @@
       }
 
       function renderChat() {
-        const feed = document.getElementById('chatFeed');
+        const attCard = document.getElementById('recentAttachmentsCard');
+        const attList = document.getElementById('recentAttachmentsList');
+        if (attCard && attList) {
+          const msgsWithAtt = (state.messages || []).filter(function (m) { return Array.isArray(m.attachments) && m.attachments.length > 0; }).slice(-5).reverse();
+          if (msgsWithAtt.length === 0) {
+            attCard.classList.add('hidden');
+          } else {
+            attCard.classList.remove('hidden');
+            attList.innerHTML = msgsWithAtt.map(function (m) {
+              return m.attachments.map(function (att) {
+                if (att.isImage && att.dataUrl) {
+                  return '<a href="' + escapeHtml(att.dataUrl) + '" download="' + escapeHtml(att.name) + '" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-indigo-400 transition-colors"><img src="' + escapeHtml(att.dataUrl) + '" alt="' + escapeHtml(att.name) + '" class="w-10 h-10 rounded-lg object-cover shrink-0" /><div class="min-w-0"><div class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">' + escapeHtml(att.name) + '</div><div class="text-[10px] text-slate-400 truncate">' + escapeHtml(m.text || m.time || '') + '</div></div></a>';
+                }
+                return '<a href="' + escapeHtml(att.dataUrl || '#') + '" download="' + escapeHtml(att.name) + '" class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-indigo-400 text-xs transition-colors"><span>📎</span><span class="truncate font-semibold text-slate-800 dark:text-slate-100">' + escapeHtml(att.name) + '</span></a>';
+              }).join('');
+            }).join('');
+          }
+        }
+        return;
+        const feed = null;
         const taskMap = {};
         state.tasks.forEach(function (t) { taskMap[t.id] = t; });
         const slotMap = buildSlotLookupMap();
 
         const html = state.messages.map(function (msg) {
           if (msg.sender === 'user') {
+            const attHtml = (Array.isArray(msg.attachments) && msg.attachments.length > 0)
+              ? '<div class="space-y-1.5 ' + (msg.text ? 'mb-2' : '') + '">' + msg.attachments.map(function (att) {
+                  if (att.isImage && att.dataUrl) {
+                    return '<a href="' + escapeHtml(att.dataUrl) + '" download="' + escapeHtml(att.name) + '" class="block rounded-xl overflow-hidden border border-white/20"><img src="' + escapeHtml(att.dataUrl) + '" alt="' + escapeHtml(att.name) + '" class="max-w-full max-h-48 object-cover rounded-xl" /></a>';
+                  }
+                  return (
+                    '<a href="' + escapeHtml(att.dataUrl || '#') + '" download="' + escapeHtml(att.name) + '" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs transition-colors">' +
+                      '<span>📎</span>' +
+                      '<span class="truncate font-medium">' + escapeHtml(att.name) + '</span>' +
+                      (att.sizeLabel ? '<span class="text-[10px] text-indigo-100/80 shrink-0">(' + escapeHtml(att.sizeLabel) + ')</span>' : '') +
+                    '</a>'
+                  );
+                }).join('') + '</div>'
+              : '';
             return (
               '<div class="flex justify-end animate-pop">' +
-                '<div class="max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/15">' +
-                  '<p class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">' + escapeHtml(msg.text) + '</p>' +
+                '<div class="max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-[#417d95] text-white shadow-sm shadow-indigo-600/15">' +
+                  attHtml +
+                  (msg.text ? '<p class="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">' + escapeHtml(msg.text) + '</p>' : '') +
                   '<div class="text-[10px] text-indigo-100/80 text-right mt-1">' + escapeHtml(msg.time) + '</div>' +
                 '</div>' +
               '</div>'
@@ -2536,9 +2698,8 @@
         const titleEl = document.getElementById('assistantHeaderTitle');
         const aName = (state.assistantName || 'Depi').trim() || 'Depi';
         const aInit = (state.assistantInitials || 'DP').trim() || 'DP';
-        const aRole = (state.assistantRole || '').trim();
         if (badge) badge.textContent = aInit;
-        if (titleEl) titleEl.textContent = aRole ? (aName + ' · ' + aRole) : aName;
+        if (titleEl) titleEl.textContent = 'Hi, ' + aName + '!';
       }
 
       function renderSummaryAndFilters() {
@@ -2550,7 +2711,7 @@
         const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
         document.getElementById('headerProgressText').textContent = done + '/' + total + ' selesai';
-        document.getElementById('mobilePendingBadge').textContent = String(active);
+        // Single-page dashboard: pending count shown in summaryActiveCount
         document.getElementById('summaryActiveCount').textContent = active + ' aktif';
         document.getElementById('statUrgentCount').textContent = urgentActive + ' Penting';
         document.getElementById('statPercentText').textContent = pct + '%';
@@ -2626,12 +2787,7 @@
           }
         }
 
-        const drawer = document.getElementById('quickPromptsDrawer');
-        if (state.showPrompts) {
-          drawer.classList.remove('hidden');
-        } else {
-          drawer.classList.add('hidden');
-        }
+
       }
 
       function renderTasks() {
@@ -2733,40 +2889,28 @@
       }
 
       function applyRightPanelMode() {
-        const view = state.rightView || 'schedule';
+        const view = state.rightView === 'checklist' ? 'checklist' : 'schedule';
         const btnChecklist = document.getElementById('btnViewChecklist');
         const btnSchedule = document.getElementById('btnViewSchedule');
-        const btnHabits = document.getElementById('btnViewHabits');
         const listContainer = document.getElementById('taskListContainer');
         const schedContainer = document.getElementById('scheduleViewContainer');
-        const habitsContainer = document.getElementById('habitsViewContainer');
         const filterBar = document.getElementById('checklistFilterBar');
-        const manualBar = document.getElementById('manualTaskForm');
 
-        const activeCls = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
-        const idleCls = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        const activeCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs';
+        const idleCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
 
-        listContainer.classList.add('hidden');
-        schedContainer.classList.add('hidden');
-        if (habitsContainer) habitsContainer.classList.add('hidden');
-        filterBar.classList.add('hidden');
-        if (manualBar) manualBar.classList.remove('hidden');
-
-        btnChecklist.className = idleCls;
-        btnSchedule.className = idleCls;
-        if (btnHabits) btnHabits.className = idleCls;
-
-        if (view === 'schedule') {
-          schedContainer.classList.remove('hidden');
-          btnSchedule.className = activeCls;
-        } else if (view === 'habits' && habitsContainer) {
-          habitsContainer.classList.remove('hidden');
-          if (manualBar) manualBar.classList.add('hidden');
-          if (btnHabits) btnHabits.className = activeCls;
-        } else {
+        if (view === 'checklist') {
+          schedContainer.classList.add('hidden');
           listContainer.classList.remove('hidden');
           filterBar.classList.remove('hidden');
           btnChecklist.className = activeCls;
+          btnSchedule.className = idleCls;
+        } else {
+          listContainer.classList.add('hidden');
+          filterBar.classList.add('hidden');
+          schedContainer.classList.remove('hidden');
+          btnSchedule.className = activeCls;
+          btnChecklist.className = idleCls;
         }
       }
 
@@ -2866,7 +3010,7 @@
               '<div class="flex items-center gap-3 py-0.5">' +
                 '<div class="w-16 sm:w-20 shrink-0 text-right font-mono text-xs font-bold text-violet-700 dark:text-violet-300">' + escapeHtml(p.time) + '</div>' +
                 '<div class="flex flex-col items-center shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-violet-500 ring-4 ring-violet-50 dark:ring-slate-900"></div></div>' +
-                '<button type="button" data-action="open-prayer-modal" class="flex-1 text-left px-3 py-2 rounded-xl bg-gradient-to-r from-violet-50/90 to-indigo-50/70 dark:from-violet-950/40 dark:to-indigo-950/30 border border-violet-200/80 dark:border-violet-800/60 flex items-center justify-between gap-2 hover:border-violet-400 transition-colors">' +
+                '<button type="button" data-action="open-prayer-modal" class="flex-1 text-left px-3 py-2 rounded-xl bg-[#c1dee2]/45 dark:bg-[#1b3943] border border-violet-200/80 dark:border-violet-800/60 flex items-center justify-between gap-2 hover:border-violet-400 transition-colors">' +
                   '<span class="text-xs font-semibold text-violet-900 dark:text-violet-200">🕌 Waktu Shalat ' + escapeHtml(p.label) + ' <span class="font-normal text-[11px] text-violet-600 dark:text-violet-300">(15 mnt dijaga · ' + escapeHtml(activeReg.name) + ')</span></span>' +
                   '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-violet-700 dark:text-violet-300">' + escapeHtml(activeReg.zone) + '</span>' +
                 '</button>' +
@@ -3095,14 +3239,14 @@
         renderScheduleView();
         renderHabitsView();
         renderFullWidgetDashboard();
+        renderMedsView();
+        renderPeriodView();
+        applyCollapsedCards();
         saveState();
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
         }
-        if (scrollChatToBottom) {
-          const feed = document.getElementById('chatFeed');
-          feed.scrollTop = feed.scrollHeight;
-        }
+        // Single-page dashboard: no chatFeed scroll needed
       }
 
       // =========================================================================
@@ -3496,11 +3640,43 @@
       document.getElementById('chatForm').addEventListener('submit', function (e) {
         e.preventDefault();
         const val = chatInput.value;
-        if (!val.trim()) return;
+        const hasAtt = pendingAttachments.length > 0;
+        if (!val.trim() && !hasAtt) return;
+        const attsToSend = pendingAttachments.slice();
+        pendingAttachments = [];
+        renderAttachmentPreview();
         chatInput.value = '';
         chatInput.style.height = 'auto';
         document.getElementById('livePreviewBar').classList.add('hidden');
+        if (!val.trim() && attsToSend.length > 0) {
+          state.messages.push({
+            id: uid('m_u'),
+            sender: 'user',
+            text: '',
+            attachments: attsToSend,
+            time: formatNowTime(),
+            taskIds: [],
+            undone: false
+          });
+          renderAll(true);
+          const qimAtt = document.getElementById('quickInputModal');
+          if (qimAtt) qimAtt.classList.add('hidden');
+          showToast('📎 ' + attsToSend.length + ' lampiran tersimpan!', false);
+          return;
+        }
         handleSendChatMessage(val);
+        if (attsToSend.length > 0) {
+          for (let mi = state.messages.length - 1; mi >= 0; mi--) {
+            if (state.messages[mi].sender === 'user') {
+              state.messages[mi].attachments = attsToSend;
+              break;
+            }
+          }
+          renderAll(true);
+        }
+        const qim = document.getElementById('quickInputModal');
+        if (qim) qim.classList.add('hidden');
+        showToast('✨ Kegiatan berhasil disimpan ke jadwal!', false);
       });
 
       chatInput.addEventListener('input', function () {
@@ -3692,15 +3868,7 @@
         }
       });
 
-      // Mobile Tab Buttons
-      document.getElementById('tabBtnChat').addEventListener('click', function () {
-        state.activeTab = 'chat';
-        renderAll(false);
-      });
-      document.getElementById('tabBtnTasks').addEventListener('click', function () {
-        state.activeTab = 'tasks';
-        renderAll(false);
-      });
+      // Mobile Tab Switching removed in v12 single-page dashboard
       document.getElementById('btnViewChecklist').addEventListener('click', function () {
         state.rightView = 'checklist';
         renderAll(false);
@@ -3710,15 +3878,7 @@
         renderAll(false);
       });
 
-      // Quick Prompts Toggle
-      document.getElementById('btnToggleTips').addEventListener('click', function () {
-        state.showPrompts = !state.showPrompts;
-        renderAll(false);
-      });
-      document.getElementById('btnHidePrompts').addEventListener('click', function () {
-        state.showPrompts = false;
-        renderAll(false);
-      });
+      // Quick Prompts Toggle (removed in v11)
 
       // Search & Category Filter
       document.getElementById('taskSearchInput').addEventListener('input', function (e) {
@@ -4170,6 +4330,11 @@
             triggerTaskAlarm({ id: alm.id, title: alm.label, day: 'Alarm Pukul ' + alm.time, isCustomAlarm: true, repeatIntervalMin: 0 }, '⏰ Alarm Pukul ' + alm.time);
           }
         });
+
+        // Check Medication Reminders (v15) before tasks early return
+        if (typeof checkMedicationAlarms === 'function') {
+          checkMedicationAlarms(nowTotalMin);
+        }
 
         const todayTasks = state.tasks.filter(function (t) {
           return !t.completed && t.reminderOn !== false && (t.day || 'Hari Ini') === 'Hari Ini';
@@ -4749,7 +4914,7 @@
         const iVal = (document.getElementById('inputAssistantInitials').value || '').trim() || 'DP';
         const rVal = (document.getElementById('inputAssistantRole').value || '').trim();
         document.getElementById('previewAssistantBadge').textContent = iVal;
-        document.getElementById('previewAssistantTitle').textContent = rVal ? (nVal + ' · ' + rVal) : nVal;
+        document.getElementById('previewAssistantTitle').textContent = 'Hi, ' + nVal + '!';
       }
 
       function openAssistantModal() {
@@ -4903,7 +5068,7 @@
       });
 
       // Close modals when clicking backdrop
-      ['editModal', 'resetModal', 'reminderModal', 'checkinModal', 'assistantModal', 'prayerModal', 'focusModal', 'templateModal', 'gistSyncModal'].forEach(function (modalId) {
+      ['editModal', 'resetModal', 'reminderModal', 'checkinModal', 'assistantModal', 'prayerModal', 'focusModal', 'templateModal', 'gistSyncModal', 'toolsMenuModal', 'quickInputModal', 'medModal', 'periodModal'].forEach(function (modalId) {
         const el = document.getElementById(modalId);
         el.addEventListener('click', function (e) {
           if (e.target === el) el.classList.add('hidden');
@@ -5036,32 +5201,9 @@
         const container = document.getElementById('habitsViewContainer');
         if (!container) return;
         const todayKey = getTodayDateKey();
-        const reg = getActivePrayerRegion();
-        const pTimes = computeKemenagPrayerTimes(new Date(), reg, state.prayerTuneMin).filter(function (p) { return p.obligatory; });
-        const pLogsToday = state.prayerLogs[todayKey] || {};
         const hLogsToday = state.habitLogs[todayKey] || {};
-
-        const prayersDoneCount = pTimes.filter(function (p) { return !!pLogsToday[p.key]; }).length;
         const habitsList = state.habits || [];
         const habitsDoneCount = habitsList.filter(function (h) { return !!hLogsToday[h.id]; }).length;
-
-        const prayerCardsHtml = pTimes.map(function (p) {
-          const done = !!pLogsToday[p.key];
-          const streak = computeStreak(state.prayerLogs, p.key);
-          return (
-            '<button type="button" data-action="toggle-prayer-log" data-prayer-key="' + escapeHtml(p.key) + '" class="p-3 rounded-2xl border text-left transition-all ' +
-              (done
-                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'
-                : 'bg-white dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:border-indigo-400') + '">' +
-              '<div class="flex items-center justify-between gap-1">' +
-                '<span class="text-xs font-bold">' + escapeHtml(p.label) + '</span>' +
-                '<span class="text-xs font-bold">' + (done ? '✓' : '○') + '</span>' +
-              '</div>' +
-              '<div class="font-mono text-sm font-extrabold mt-1 ' + (done ? 'text-white' : 'text-indigo-700 dark:text-indigo-300') + '">' + escapeHtml(p.time) + '</div>' +
-              '<div class="text-[10px] mt-1 ' + (done ? 'text-indigo-100' : 'text-slate-400') + '">' + (streak > 0 ? ('🔥 ' + streak + ' hr') : 'Ketuk centang') + '</div>' +
-            '</button>'
-          );
-        }).join('');
 
         const dayLabels = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
         const last7 = [];
@@ -5088,46 +5230,42 @@
           }).join('');
 
           return (
-            '<div class="p-3.5 rounded-2xl border ' + (done ? 'bg-indigo-50/60 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/70' : 'bg-white dark:bg-slate-800/70 border-slate-200 dark:border-slate-700/80') + ' flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">' +
-              '<div class="flex items-center gap-3 min-w-0">' +
-                '<button type="button" data-action="toggle-habit-log" data-habit-id="' + escapeHtml(h.id) + '" class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 transition-all ' +
-                  (done ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-700 hover:bg-indigo-100 dark:hover:bg-indigo-900/50') + '">' +
-                  (done ? '✓' : escapeHtml(h.emoji || '⭐')) +
-                '</button>' +
-                '<div class="min-w-0">' +
-                  '<div class="text-xs sm:text-sm font-bold truncate ' + (done ? 'text-indigo-900 dark:text-indigo-200 line-through opacity-80' : 'text-slate-800 dark:text-slate-100') + '">' + escapeHtml(h.title) + '</div>' +
-                  '<div class="text-[11px] font-semibold ' + (streak > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400') + '">🔥 Streak ' + streak + ' hari</div>' +
+            '<div class="p-3 rounded-2xl border min-w-0 ' + (done ? 'bg-indigo-50/60 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/70' : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/80') + ' space-y-2 transition-all">' +
+              '<div class="flex items-center justify-between gap-2 min-w-0">' +
+                '<div class="flex items-center gap-2.5 min-w-0">' +
+                  '<button type="button" data-action="toggle-habit-log" data-habit-id="' + escapeHtml(h.id) + '" class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 transition-all ' +
+                    (done ? 'bg-indigo-600 text-white shadow-xs' : 'bg-white dark:bg-slate-700 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border border-slate-200/70 dark:border-slate-600') + '">' +
+                    (done ? '✓' : escapeHtml(h.emoji || '⭐')) +
+                  '</button>' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs font-bold truncate ' + (done ? 'text-indigo-900 dark:text-indigo-200 line-through opacity-80' : 'text-slate-800 dark:text-slate-100') + '">' + escapeHtml(h.title) + '</div>' +
+                    '<div class="text-[10px] font-semibold ' + (streak > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400') + '">🔥 Streak ' + streak + ' hari</div>' +
+                  '</div>' +
                 '</div>' +
+                '<button type="button" data-action="delete-habit" data-habit-id="' + escapeHtml(h.id) + '" title="Hapus kebiasaan" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs shrink-0">✕</button>' +
               '</div>' +
-              '<div class="flex items-center justify-between sm:justify-end gap-3">' +
-                '<div class="flex items-center gap-1">' + dotsHtml + '</div>' +
-                '<button type="button" data-action="delete-habit" data-habit-id="' + escapeHtml(h.id) + '" title="Hapus kebiasaan" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs">✕</button>' +
-              '</div>' +
+              '<div class="flex items-center justify-between gap-1 pt-0.5">' + dotsHtml + '</div>' +
             '</div>'
           );
         }).join('');
 
+        const habitsCollapsed = !!(state.collapsedCards && state.collapsedCards.habits);
         container.innerHTML =
-          '<div class="rounded-2xl p-4 bg-gradient-to-r from-violet-50 to-indigo-50/70 dark:from-violet-950/40 dark:to-indigo-950/30 border border-violet-200/70 dark:border-violet-800/60 space-y-3">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<div>' +
-                '<div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">🕌 Tracker Shalat 5 Waktu (' + escapeHtml(reg.name) + ')</div>' +
-                '<div class="text-[11px] text-slate-500 dark:text-slate-400">Ketuk kartu setiap selesai shalat untuk mencatat streak harian</div>' +
-              '</div>' +
-              '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shrink-0">' + prayersDoneCount + '/5</span>' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">🔥 Kebiasaan Harian</div>' +
+              '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 shrink-0">' + habitsDoneCount + '/' + habitsList.length + '</span>' +
             '</div>' +
-            '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">' + prayerCardsHtml + '</div>' +
+            '<button type="button" data-action="toggle-card-collapse" data-card-id="habits" title="Lipat / buka Kebiasaan Harian" aria-label="Lipat atau buka Kebiasaan Harian" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-colors shrink-0">' +
+              '<i data-lucide="chevron-up" data-card-chevron="habits" class="w-4 h-4 transition-transform duration-200' + (habitsCollapsed ? ' rotate-180' : '') + '"></i>' +
+            '</button>' +
           '</div>' +
-
-          '<div class="space-y-2.5">' +
-            '<div class="flex items-center justify-between">' +
-              '<div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">🔥 Kebiasaan Harian (' + habitsDoneCount + '/' + habitsList.length + ' hari ini)</div>' +
-            '</div>' +
+          '<div data-card-body="habits" class="space-y-3' + (habitsCollapsed ? ' hidden' : '') + '">' +
             '<div class="space-y-2">' + habitCardsHtml + '</div>' +
-            '<form id="addHabitForm" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 flex items-center gap-2">' +
-              '<input id="newHabitEmoji" type="text" value="⭐" maxlength="4" aria-label="Emoji habit" class="w-11 text-center py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />' +
-              '<input id="newHabitTitle" type="text" placeholder="Tambah kebiasaan baru (misal: Dzikir pagi, Push up 20x)..." required class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
-              '<button type="submit" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">+ Tambah</button>' +
+            '<form id="addHabitForm" class="p-2 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 flex items-center gap-1.5 min-w-0">' +
+              '<input id="newHabitEmoji" type="text" value="⭐" maxlength="4" aria-label="Emoji habit" class="w-9 text-center py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm shrink-0" />' +
+              '<input id="newHabitTitle" type="text" placeholder="Tambah kebiasaan..." required class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
+              '<button type="submit" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 whitespace-nowrap">+ Tambah</button>' +
             '</form>' +
           '</div>';
 
@@ -5268,12 +5406,7 @@
           focusState.taskTitle = 'Sesi Fokus Bebas';
         }
         syncFocusUI();
-        if (!state.widgetFullMode) {
-          document.getElementById('focusModal').classList.remove('hidden');
-        } else {
-          toggleFocusTimer();
-          showToast('🎯 Timer fokus dimulai untuk: ' + focusState.taskTitle, false);
-        }
+        document.getElementById('focusModal').classList.remove('hidden');
       }
 
       // ---- NIGHTLY RECAP & AUTO-CARRYOVER ----
@@ -5371,33 +5504,7 @@
 
       // ---- FULL-PAGE 1-SCREEN BENTO WIDGET DASHBOARD ----
       function applyWidgetFullMode() {
-        const wView = document.getElementById('fullWidgetView');
-        const mainWs = document.getElementById('mainWorkspace');
-        const topPrayer = document.getElementById('prayerTopStrip');
-        const checkinBan = document.getElementById('checkinPromptBanner');
-        const btnWidget = document.getElementById('btnToggleWidgetMode');
-        const tabWidget = document.getElementById('tabBtnWidget');
-        if (!wView || !mainWs) return;
-
-        if (state.widgetFullMode) {
-          wView.classList.remove('hidden');
-          mainWs.classList.add('hidden');
-          if (topPrayer) topPrayer.classList.add('hidden');
-          if (checkinBan) checkinBan.classList.add('hidden');
-          if (btnWidget) btnWidget.innerHTML = '<i data-lucide="message-square" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Mode Chat</span>';
-          if (tabWidget) {
-            tabWidget.className = 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-sm';
-          }
-        } else {
-          wView.classList.add('hidden');
-          mainWs.classList.remove('hidden');
-          if (topPrayer) topPrayer.classList.remove('hidden');
-          if (checkinBan && state.showCheckinBanner !== false) checkinBan.classList.remove('hidden');
-          if (btnWidget) btnWidget.innerHTML = '<i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Widget Full</span>';
-          if (tabWidget) {
-            tabWidget.className = 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-          }
-        }
+        // Unified single-page dashboard in v12
       }
 
       function updateWidgetLiveClock() {
@@ -5422,12 +5529,12 @@
         if (greetEl) {
           const h = now.getHours();
           const sapaan = h < 11 ? 'Selamat pagi' : (h < 15 ? 'Selamat siang' : (h < 18 ? 'Selamat sore' : 'Selamat malam'));
-          greetEl.textContent = sapaan + ' bareng ' + (state.assistantName || 'Depi') + '!';
+          greetEl.textContent = 'Hi, ' + (state.assistantName || 'Depi') + '! ' + sapaan;
         }
       }
 
       function renderFullWidgetDashboard() {
-        const wView = document.getElementById('fullWidgetView');
+        const wView = document.getElementById('dashboardMain');
         if (!wView) return;
         updateWidgetLiveClock();
         syncFocusUI();
@@ -5489,8 +5596,8 @@
           }).join('');
         }
 
-        // Schedule Widget Card
-        const wSched = document.getElementById('widgetScheduleList');
+        return;
+        const wSched = null;
         if (wSched) {
           const plan = computeDaySchedule(todayTasks);
           if (plan.blocks.length === 0) {
@@ -5523,7 +5630,7 @@
         }
 
         // Habits Widget Card
-        const wHab = document.getElementById('widgetHabitsGrid');
+        const wHab = null;
         if (wHab) {
           wHab.innerHTML = hList.map(function (h) {
             const done = !!hLogs[h.id];
@@ -5545,64 +5652,7 @@
       }
 
       // ---- V8 EVENT LISTENERS ----
-      const btnViewHabitsEl = document.getElementById('btnViewHabits');
-      if (btnViewHabitsEl) {
-        btnViewHabitsEl.addEventListener('click', function () {
-          state.rightView = 'habits';
-          renderAll(false);
-        });
-      }
-
-      const btnToggleWidget = document.getElementById('btnToggleWidgetMode');
-      if (btnToggleWidget) {
-        btnToggleWidget.addEventListener('click', function () {
-          state.widgetFullMode = !state.widgetFullMode;
-          renderAll(false);
-        });
-      }
-      const btnExitWidget = document.getElementById('btnExitWidgetMode');
-      if (btnExitWidget) {
-        btnExitWidget.addEventListener('click', function () {
-          state.widgetFullMode = false;
-          renderAll(false);
-        });
-      }
-      const tabBtnWidget = document.getElementById('tabBtnWidget');
-      if (tabBtnWidget) {
-        tabBtnWidget.addEventListener('click', function () {
-          state.widgetFullMode = true;
-          renderAll(false);
-        });
-      }
-      document.getElementById('tabBtnChat').addEventListener('click', function () {
-        if (state.widgetFullMode) {
-          state.widgetFullMode = false;
-          renderAll(false);
-        }
-      });
-      document.getElementById('tabBtnTasks').addEventListener('click', function () {
-        if (state.widgetFullMode) {
-          state.widgetFullMode = false;
-          renderAll(false);
-        }
-      });
-
-      const btnWidgetFs = document.getElementById('btnWidgetFullscreen');
-      if (btnWidgetFs) {
-        btnWidgetFs.addEventListener('click', function () {
-          try {
-            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-              document.documentElement.requestFullscreen().catch(function () {
-                showToast('Mode layar penuh tidak diizinkan di jendela pratinjau ini.', false);
-              });
-            } else if (document.fullscreenElement && document.exitFullscreen) {
-              document.exitFullscreen();
-            }
-          } catch (err) {
-            showToast('Mode layar penuh aktif saat dipasang di HP/browser penuh.', false);
-          }
-        });
-      }
+      // Single-page dashboard: always in unified widget mode
 
       // Focus modal & widget controls
       const btnFocusMini = document.getElementById('btnFocusMiniPill');
@@ -5651,18 +5701,7 @@
         syncFocusUI();
       });
 
-      // Widget shortcuts
-      const btnWCity = document.getElementById('btnWidgetChangeCity');
-      if (btnWCity) btnWCity.addEventListener('click', function () {
-        document.getElementById('prayerModal').classList.remove('hidden');
-      });
-      const btnWGoHabits = document.getElementById('btnWidgetGoHabits');
-      if (btnWGoHabits) btnWGoHabits.addEventListener('click', function () {
-        state.widgetFullMode = false;
-        state.rightView = 'habits';
-        state.activeTab = 'tasks';
-        renderAll(false);
-      });
+      // Widget shortcuts (v12 single-page)
       const btnWRecap = document.getElementById('btnWidgetRecap');
       if (btnWRecap) btnWRecap.addEventListener('click', function () {
         openCheckinModal('evening', false);
@@ -5675,16 +5714,10 @@
       if (btnWAlarm) btnWAlarm.addEventListener('click', function () {
         document.getElementById('btnReminderCenter').click();
       });
-      const btnWBackup = document.getElementById('btnWidgetBackup');
-      if (btnWBackup) btnWBackup.addEventListener('click', function () {
-        document.getElementById('resetModal').classList.remove('hidden');
-      });
-
-      const widgetQuickAddForm = document.getElementById('widgetQuickAddForm');
-      if (widgetQuickAddForm) {
+      if (false) {
         widgetQuickAddForm.addEventListener('submit', function (e) {
           e.preventDefault();
-          const inp = document.getElementById('widgetQuickAddInput');
+          const inp = null;
           const val = (inp.value || '').trim();
           if (!val) return;
           const parsed = parseChatToTasks(val);
@@ -6157,15 +6190,733 @@
         showToast('Koneksi Sync diputuskan di perangkat ini.', false);
       });
 
-      // Re-route Widget Backup button to open Gist Sync Modal
-      const btnWBackupRewire = document.getElementById('btnWidgetBackup');
-      if (btnWBackupRewire) {
-        const cloneBtn = btnWBackupRewire.cloneNode(true);
-        btnWBackupRewire.parentNode.replaceChild(cloneBtn, btnWBackupRewire);
-        cloneBtn.addEventListener('click', openGistSyncModal);
-      }
+      // Sync button sits directly in header
 
       updateGistSyncIndicators();
+
+      // =========================================================================
+      // V10 CLEAN LAYOUT: TOOLS MENU DRAWER & MOBILE BOTTOM NAV SYNC
+      // =========================================================================
+      function updateMobileBottomNavHighlight() {}
+
+      // ---- PENGINGAT KHUSUS OBAT & CATATAN HAID (v15) ----
+      let medDraftTimes = ['07:00'];
+      let periodDraftSymptoms = [];
+      const medAlarmFiredStamp = {};
+
+      function ensureHealthState() {
+        if (!Array.isArray(state.medications)) state.medications = [];
+        if (!state.medLogs || typeof state.medLogs !== 'object') state.medLogs = {};
+        if (!Array.isArray(state.periodLogs)) state.periodLogs = [];
+        if (!Number(state.periodCycleLength) || state.periodCycleLength < 21 || state.periodCycleLength > 45) {
+          state.periodCycleLength = 28;
+        }
+      }
+
+      function formatIndoShortDate(ymd) {
+        if (!ymd) return '-';
+        const parts = String(ymd).split('-');
+        if (parts.length !== 3) return ymd;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+        return parseInt(parts[2], 10) + ' ' + months[mIdx] + ' ' + parts[0];
+      }
+
+      function addDaysToYmd(ymd, days) {
+        const parts = String(ymd).split('-');
+        if (parts.length !== 3) return ymd;
+        const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        d.setDate(d.getDate() + days);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function diffDaysYmd(a, b) {
+        const pa = String(a).split('-');
+        const pb = String(b).split('-');
+        if (pa.length !== 3 || pb.length !== 3) return 0;
+        const da = new Date(parseInt(pa[0], 10), parseInt(pa[1], 10) - 1, parseInt(pa[2], 10));
+        const db = new Date(parseInt(pb[0], 10), parseInt(pb[1], 10) - 1, parseInt(pb[2], 10));
+        return Math.round((db.getTime() - da.getTime()) / 86400000);
+      }
+
+      function renderMedDraftTimes() {
+        const box = document.getElementById('medSelectedTimesList');
+        if (!box) return;
+        const sorted = Array.from(new Set(medDraftTimes)).sort();
+        medDraftTimes = sorted;
+        if (sorted.length === 0) {
+          box.innerHTML = '<span class="text-[11px] text-slate-400">Belum ada jam dipilih</span>';
+          return;
+        }
+        box.innerHTML = sorted.map(function (tm) {
+          return (
+            '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc] text-xs font-mono font-bold">' +
+              escapeHtml(tm) +
+              '<button type="button" data-action="remove-med-draft-time" data-time="' + escapeHtml(tm) + '" class="ml-0.5 text-[#234a56]/70 hover:text-rose-600">×</button>' +
+            '</span>'
+          );
+        }).join('');
+      }
+
+      function checkMedicationAlarms(nowTotalMin) {
+        ensureHealthState();
+        const todayKey = getTodayDateKey();
+        const logsToday = state.medLogs[todayKey] || {};
+        state.medications.forEach(function (med) {
+          if (med.alarmOn === false || !Array.isArray(med.times)) return;
+          med.times.forEach(function (tm) {
+            const parts = String(tm).split(':');
+            if (parts.length !== 2) return;
+            const targetMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+            const doseKey = med.id + '|' + tm;
+            if (logsToday[doseKey]) return;
+            const stamp = todayKey + '|' + doseKey + '|' + nowTotalMin;
+            if (nowTotalMin === targetMin && medAlarmFiredStamp[doseKey] !== stamp) {
+              medAlarmFiredStamp[doseKey] = stamp;
+              triggerTaskAlarm({
+                id: 'med_' + med.id + '_' + tm,
+                title: '💊 Minum Obat: ' + med.name + (med.dose ? ' (' + med.dose + ')' : ''),
+                time: tm,
+                category: med.mealRule || 'Obat',
+                priority: 'high'
+              }, 'Pengingat Khusus Obat (' + tm + ')');
+            }
+          });
+        });
+      }
+
+      function renderMedsView() {
+        ensureHealthState();
+        const container = document.getElementById('medsViewContainer');
+        const badge = document.getElementById('medProgressBadge');
+        const sub = document.getElementById('medNextSubtext');
+        if (!container) return;
+
+        const todayKey = getTodayDateKey();
+        const logsToday = state.medLogs[todayKey] || {};
+        const meds = state.medications;
+
+        let totalDoses = 0;
+        let takenDoses = 0;
+        const now = new Date();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        let nextUpcoming = null;
+
+        meds.forEach(function (m) {
+          (m.times || []).forEach(function (tm) {
+            totalDoses++;
+            const dk = m.id + '|' + tm;
+            if (logsToday[dk]) {
+              takenDoses++;
+            } else {
+              const p = String(tm).split(':');
+              if (p.length === 2) {
+                const tMin = parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+                if (!nextUpcoming || (tMin >= nowMin && (nextUpcoming.min < nowMin || tMin < nextUpcoming.min))) {
+                  nextUpcoming = { min: tMin, tm: tm, name: m.name };
+                }
+              }
+            }
+          });
+        });
+
+        if (badge) badge.textContent = takenDoses + '/' + totalDoses;
+        if (sub) {
+          if (meds.length === 0) {
+            sub.textContent = 'Belum ada jadwal obat';
+          } else if (takenDoses === totalDoses && totalDoses > 0) {
+            sub.textContent = 'Semua obat hari ini sudah diminum ✓';
+          } else if (nextUpcoming) {
+            sub.textContent = 'Berikutnya: ' + nextUpcoming.tm + ' · ' + nextUpcoming.name;
+          } else {
+            sub.textContent = (totalDoses - takenDoses) + ' jadwal belum diminum';
+          }
+        }
+
+        if (meds.length === 0) {
+          container.innerHTML =
+            '<div class="p-3.5 rounded-2xl bg-[#dde7dc]/50 dark:bg-slate-800/60 border border-[#89b9c5]/40 dark:border-slate-700 text-center space-y-2">' +
+              '<div class="text-xs text-slate-600 dark:text-slate-300">Catat vitamin atau obat rutinmu beserta jam pengingatnya.</div>' +
+              '<button type="button" data-action="open-med-modal" class="px-3 py-1.5 rounded-xl bg-[#417d95] hover:bg-[#234a56] text-white text-xs font-bold transition-colors">+ Tambah Pengingat Obat</button>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = meds.map(function (m) {
+          const timeButtons = (m.times || []).map(function (tm) {
+            const dk = m.id + '|' + tm;
+            const taken = !!logsToday[dk];
+            return (
+              '<button type="button" data-action="toggle-med-dose" data-med-id="' + escapeHtml(m.id) + '" data-time="' + escapeHtml(tm) + '" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold transition-colors ' +
+                (taken
+                  ? 'bg-[#417d95] text-white'
+                  : 'bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-slate-800 dark:hover:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc]') + '">' +
+                (taken ? '✓ ' : '○ ') + escapeHtml(tm) +
+              '</button>'
+            );
+          }).join('');
+
+          return (
+            '<div class="p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2 min-w-0">' +
+              '<div class="flex items-start justify-between gap-2 min-w-0">' +
+                '<div class="min-w-0">' +
+                  '<div class="text-xs font-bold text-slate-900 dark:text-white truncate">' + escapeHtml(m.name) + (m.dose ? ' <span class="font-normal text-slate-500 dark:text-slate-400">· ' + escapeHtml(m.dose) + '</span>' : '') + '</div>' +
+                  '<div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">' + escapeHtml(m.mealRule || 'Sesudah makan') + ' · ' + (m.alarmOn !== false ? '🔔 Alarm aktif' : '🔕 Alarm nonaktif') + '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<button type="button" data-action="toggle-med-alarm" data-med-id="' + escapeHtml(m.id) + '" title="Aktif/nonaktifkan alarm obat" class="p-1 rounded-lg text-xs ' + (m.alarmOn !== false ? 'text-[#417d95] bg-[#c1dee2]/50 dark:bg-[#1b3943]' : 'text-slate-400 bg-slate-100 dark:bg-slate-800') + '">' + (m.alarmOn !== false ? '🔔' : '🔕') + '</button>' +
+                  '<button type="button" data-action="delete-med" data-med-id="' + escapeHtml(m.id) + '" title="Hapus obat" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 text-xs">✕</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' + timeButtons + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderPeriodView() {
+        ensureHealthState();
+        const container = document.getElementById('periodViewContainer');
+        const badge = document.getElementById('periodStatusBadge');
+        const sub = document.getElementById('periodNextSubtext');
+        if (!container) return;
+
+        const todayKey = getTodayDateKey();
+        const cycleLen = Number(state.periodCycleLength) || 28;
+        const logs = state.periodLogs.slice().sort(function (a, b) {
+          return String(b.startDate || '').localeCompare(String(a.startDate || ''));
+        });
+
+        const activeLog = logs.find(function (l) { return l.startDate && !l.endDate; });
+        const latestLog = logs[0] || null;
+
+        if (activeLog) {
+          const dayNum = Math.max(1, diffDaysYmd(activeLog.startDate, todayKey) + 1);
+          if (badge) badge.textContent = 'Hari ke-' + dayNum;
+          if (sub) sub.textContent = 'Sedang berlangsung · mulai ' + formatIndoShortDate(activeLog.startDate);
+        } else if (latestLog) {
+          const nextEst = addDaysToYmd(latestLog.startDate, cycleLen);
+          const daysUntil = diffDaysYmd(todayKey, nextEst);
+          if (badge) badge.textContent = 'Siklus ' + cycleLen + 'h';
+          if (sub) {
+            if (daysUntil > 0) {
+              sub.textContent = 'Perkiraan berikutnya: ' + formatIndoShortDate(nextEst) + ' (' + daysUntil + 'h lagi)';
+            } else if (daysUntil === 0) {
+              sub.textContent = 'Perkiraan mulai hari ini (' + formatIndoShortDate(nextEst) + ')';
+            } else {
+              sub.textContent = 'Perkiraan lewat ' + Math.abs(daysUntil) + ' hari (' + formatIndoShortDate(nextEst) + ')';
+            }
+          }
+        } else {
+          if (badge) badge.textContent = 'Siklus ' + cycleLen + 'h';
+          if (sub) sub.textContent = 'Belum ada catatan siklus';
+        }
+
+        const quickBtnHtml = activeLog
+          ? '<button type="button" data-action="end-period-today" data-period-id="' + escapeHtml(activeLog.id) + '" class="flex-1 px-3 py-2 rounded-xl bg-[#234a56] hover:bg-[#417d95] text-white text-xs font-bold transition-colors">✓ Selesai Haid Hari Ini</button>'
+          : '<button type="button" data-action="start-period-today" class="flex-1 px-3 py-2 rounded-xl bg-[#417d95] hover:bg-[#234a56] text-white text-xs font-bold transition-colors">🩸 Mulai Haid Hari Ini</button>';
+
+        const historyHtml = logs.length === 0
+          ? '<div class="text-[11px] text-slate-500 dark:text-slate-400 px-1">Ketuk tombol di atas untuk mencatat hari pertama haid atau tambah riwayat sebelumnya.</div>'
+          : '<div class="space-y-1.5">' + logs.slice(0, 4).map(function (l) {
+              const dur = l.endDate
+                ? Math.max(1, diffDaysYmd(l.startDate, l.endDate) + 1) + ' hari'
+                : 'Berlangsung';
+              const sympHtml = Array.isArray(l.symptoms) && l.symptoms.length > 0
+                ? '<div class="flex items-center gap-1 flex-wrap mt-1">' + l.symptoms.map(function (s) {
+                    return '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#dde7dc] dark:bg-[#1b3943] text-[#234a56] dark:text-[#c1dee2]">' + escapeHtml(s) + '</span>';
+                  }).join('') + '</div>'
+                : '';
+              return (
+                '<div class="p-2.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2 min-w-0">' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs font-bold text-slate-800 dark:text-slate-100">' +
+                      formatIndoShortDate(l.startDate) + (l.endDate ? ' – ' + formatIndoShortDate(l.endDate) : ' – Sekarang') +
+                    '</div>' +
+                    '<div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">' +
+                      dur + ' · Intensitas ' + escapeHtml(l.flow || 'Sedang') + (l.note ? ' · ' + escapeHtml(l.note) : '') +
+                    '</div>' +
+                    sympHtml +
+                  '</div>' +
+                  '<button type="button" data-action="delete-period" data-period-id="' + escapeHtml(l.id) + '" title="Hapus catatan haid" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 text-xs shrink-0">✕</button>' +
+                '</div>'
+              );
+            }).join('') + '</div>';
+
+        container.innerHTML =
+          '<div class="flex items-center gap-2 min-w-0">' +
+            quickBtnHtml +
+            '<button type="button" data-action="open-period-modal" class="px-3 py-2 rounded-xl bg-[#dde7dc] hover:bg-[#c1dee2] dark:bg-[#1b3943] text-[#234a56] dark:text-[#dde7dc] text-xs font-bold shrink-0 transition-colors">+ Catat</button>' +
+          '</div>' +
+          historyHtml;
+      }
+
+      function openMedModal() {
+        medDraftTimes = ['07:00'];
+        const nameEl = document.getElementById('medNameInput');
+        const doseEl = document.getElementById('medDoseInput');
+        if (nameEl) nameEl.value = '';
+        if (doseEl) doseEl.value = '';
+        renderMedDraftTimes();
+        const modal = document.getElementById('medModal');
+        if (modal) modal.classList.remove('hidden');
+        if (nameEl) setTimeout(function () { nameEl.focus(); }, 60);
+      }
+
+      function openPeriodModal() {
+        ensureHealthState();
+        periodDraftSymptoms = [];
+        const startEl = document.getElementById('periodStartInput');
+        const endEl = document.getElementById('periodEndInput');
+        const noteEl = document.getElementById('periodNoteInput');
+        const cycEl = document.getElementById('periodCycleLenInput');
+        if (startEl) startEl.value = getTodayDateKey();
+        if (endEl) endEl.value = '';
+        if (noteEl) noteEl.value = '';
+        if (cycEl) cycEl.value = String(state.periodCycleLength || 28);
+        document.querySelectorAll('#periodSymptomPills [data-symptom]').forEach(function (b) {
+          b.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors';
+        });
+        const modal = document.getElementById('periodModal');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      const btnOpenMedModal = document.getElementById('btnOpenMedModal');
+      if (btnOpenMedModal) btnOpenMedModal.addEventListener('click', openMedModal);
+      const btnCloseMedModal = document.getElementById('btnCloseMedModal');
+      if (btnCloseMedModal) btnCloseMedModal.addEventListener('click', function () {
+        document.getElementById('medModal').classList.add('hidden');
+      });
+      const btnCancelMedModal = document.getElementById('btnCancelMedModal');
+      if (btnCancelMedModal) btnCancelMedModal.addEventListener('click', function () {
+        document.getElementById('medModal').classList.add('hidden');
+      });
+
+      const btnAddMedCustomTime = document.getElementById('btnAddMedCustomTime');
+      if (btnAddMedCustomTime) {
+        btnAddMedCustomTime.addEventListener('click', function () {
+          const val = (document.getElementById('medCustomTimeInput').value || '').trim();
+          if (!val) return;
+          if (!medDraftTimes.includes(val)) medDraftTimes.push(val);
+          renderMedDraftTimes();
+        });
+      }
+
+      const medForm = document.getElementById('medForm');
+      if (medForm) {
+        medForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          ensureHealthState();
+          const name = (document.getElementById('medNameInput').value || '').trim();
+          if (!name) return;
+          const dose = (document.getElementById('medDoseInput').value || '').trim();
+          const mealRule = document.getElementById('medMealSelect').value || 'Sesudah makan';
+          const alarmOn = !!document.getElementById('medAlarmToggle').checked;
+          const times = medDraftTimes.length > 0 ? medDraftTimes.slice() : ['07:00'];
+          state.medications.push({
+            id: uid('med'),
+            name: name,
+            dose: dose,
+            mealRule: mealRule,
+            times: times,
+            alarmOn: alarmOn
+          });
+          document.getElementById('medModal').classList.add('hidden');
+          renderAll(false);
+          showToast('💊 Pengingat obat "' + name + '" ditambahkan!', false);
+        });
+      }
+
+      const btnClosePeriodModal = document.getElementById('btnClosePeriodModal');
+      if (btnClosePeriodModal) btnClosePeriodModal.addEventListener('click', function () {
+        document.getElementById('periodModal').classList.add('hidden');
+      });
+      const btnCancelPeriodModal = document.getElementById('btnCancelPeriodModal');
+      if (btnCancelPeriodModal) btnCancelPeriodModal.addEventListener('click', function () {
+        document.getElementById('periodModal').classList.add('hidden');
+      });
+
+      const periodForm = document.getElementById('periodForm');
+      if (periodForm) {
+        periodForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          ensureHealthState();
+          const startDate = (document.getElementById('periodStartInput').value || '').trim();
+          if (!startDate) return;
+          const endDate = (document.getElementById('periodEndInput').value || '').trim();
+          const flow = document.getElementById('periodFlowSelect').value || 'Sedang';
+          const note = (document.getElementById('periodNoteInput').value || '').trim();
+          const cycVal = parseInt(document.getElementById('periodCycleLenInput').value, 10);
+          if (cycVal >= 21 && cycVal <= 45) state.periodCycleLength = cycVal;
+
+          state.periodLogs.push({
+            id: uid('per'),
+            startDate: startDate,
+            endDate: endDate || '',
+            flow: flow,
+            symptoms: periodDraftSymptoms.slice(),
+            note: note
+          });
+          document.getElementById('periodModal').classList.add('hidden');
+          renderAll(false);
+          showToast('🩸 Catatan haid berhasil disimpan!', false);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        const sympBtn = e.target.closest('#periodSymptomPills [data-symptom]');
+        if (sympBtn) {
+          const sym = sympBtn.getAttribute('data-symptom');
+          const idx = periodDraftSymptoms.indexOf(sym);
+          if (idx === -1) {
+            periodDraftSymptoms.push(sym);
+            sympBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#417d95] text-white border border-[#234a56] transition-colors';
+          } else {
+            periodDraftSymptoms.splice(idx, 1);
+            sympBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent transition-colors';
+          }
+          return;
+        }
+
+        const actEl = e.target.closest('[data-action]');
+        if (!actEl) return;
+        const act = actEl.getAttribute('data-action');
+
+        if (act === 'open-med-modal') {
+          openMedModal();
+        } else if (act === 'add-med-preset-time') {
+          const tm = actEl.getAttribute('data-time');
+          if (tm && !medDraftTimes.includes(tm)) {
+            medDraftTimes.push(tm);
+            renderMedDraftTimes();
+          }
+        } else if (act === 'remove-med-draft-time') {
+          const tm = actEl.getAttribute('data-time');
+          medDraftTimes = medDraftTimes.filter(function (x) { return x !== tm; });
+          renderMedDraftTimes();
+        } else if (act === 'toggle-med-dose') {
+          ensureHealthState();
+          const mid = actEl.getAttribute('data-med-id');
+          const tm = actEl.getAttribute('data-time');
+          const tk = getTodayDateKey();
+          if (!state.medLogs[tk]) state.medLogs[tk] = {};
+          const dk = mid + '|' + tm;
+          state.medLogs[tk][dk] = !state.medLogs[tk][dk];
+          renderAll(false);
+          if (state.medLogs[tk][dk]) showToast('💊 Obat jam ' + tm + ' ditandai sudah diminum!', false);
+        } else if (act === 'toggle-med-alarm') {
+          ensureHealthState();
+          const mid = actEl.getAttribute('data-med-id');
+          const med = state.medications.find(function (m) { return m.id === mid; });
+          if (med) {
+            med.alarmOn = med.alarmOn === false;
+            renderAll(false);
+            showToast(med.alarmOn ? '🔔 Alarm obat diaktifkan' : '🔕 Alarm obat dinonaktifkan', false);
+          }
+        } else if (act === 'delete-med') {
+          ensureHealthState();
+          const mid = actEl.getAttribute('data-med-id');
+          state.medications = state.medications.filter(function (m) { return m.id !== mid; });
+          renderAll(false);
+          showToast('Jadwal obat dihapus', false);
+        } else if (act === 'open-period-modal') {
+          openPeriodModal();
+        } else if (act === 'start-period-today') {
+          ensureHealthState();
+          const tk = getTodayDateKey();
+          state.periodLogs.push({
+            id: uid('per'),
+            startDate: tk,
+            endDate: '',
+            flow: 'Sedang',
+            symptoms: [],
+            note: ''
+          });
+          renderAll(false);
+          showToast('🩸 Hari pertama haid hari ini dicatat!', false);
+        } else if (act === 'end-period-today') {
+          ensureHealthState();
+          const pid = actEl.getAttribute('data-period-id');
+          const log = state.periodLogs.find(function (l) { return l.id === pid; });
+          if (log) {
+            log.endDate = getTodayDateKey();
+            renderAll(false);
+            showToast('✓ Haid ditandai selesai hari ini!', false);
+          }
+        } else if (act === 'delete-period') {
+          ensureHealthState();
+          const pid = actEl.getAttribute('data-period-id');
+          state.periodLogs = state.periodLogs.filter(function (l) { return l.id !== pid; });
+          renderAll(false);
+          showToast('Catatan haid dihapus', false);
+        }
+      });
+
+      // ---- COLLAPSIBLE DASHBOARD CARDS (v13) ----
+      const COLLAPSIBLE_CARD_IDS = ['prayer', 'tasks', 'focus', 'habits', 'meds', 'period', 'shortcuts', 'attachments'];
+
+      function applyCollapsedCards() {
+        if (!state.collapsedCards || typeof state.collapsedCards !== 'object') {
+          state.collapsedCards = {};
+        }
+        COLLAPSIBLE_CARD_IDS.forEach(function (cid) {
+          const isCollapsed = !!state.collapsedCards[cid];
+          document.querySelectorAll('[data-card-body="' + cid + '"]').forEach(function (el) {
+            if (isCollapsed) el.classList.add('hidden');
+            else el.classList.remove('hidden');
+          });
+          document.querySelectorAll('[data-card-chevron="' + cid + '"]').forEach(function (ic) {
+            if (isCollapsed) ic.classList.add('rotate-180');
+            else ic.classList.remove('rotate-180');
+          });
+        });
+
+        const primaryIds = ['prayer', 'tasks', 'focus', 'habits', 'meds', 'period', 'shortcuts'];
+        const allFolded = primaryIds.every(function (cid) { return !!state.collapsedCards[cid]; });
+        const lbl = document.getElementById('toggleAllCardsLabel');
+        if (lbl) lbl.textContent = allFolded ? 'Buka' : 'Ringkas';
+      }
+
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action="toggle-card-collapse"]');
+        if (!btn) return;
+        const cid = btn.getAttribute('data-card-id');
+        if (!cid) return;
+        if (!state.collapsedCards || typeof state.collapsedCards !== 'object') {
+          state.collapsedCards = {};
+        }
+        state.collapsedCards[cid] = !state.collapsedCards[cid];
+        applyCollapsedCards();
+        saveState();
+      });
+
+      const btnToggleAllCards = document.getElementById('btnToggleAllCards');
+      if (btnToggleAllCards) {
+        btnToggleAllCards.addEventListener('click', function () {
+          if (!state.collapsedCards || typeof state.collapsedCards !== 'object') {
+            state.collapsedCards = {};
+          }
+          const primaryIds = ['prayer', 'tasks', 'focus', 'habits', 'meds', 'period', 'shortcuts'];
+          const allFolded = primaryIds.every(function (cid) { return !!state.collapsedCards[cid]; });
+          const nextVal = !allFolded;
+          COLLAPSIBLE_CARD_IDS.forEach(function (cid) {
+            state.collapsedCards[cid] = nextVal;
+          });
+          applyCollapsedCards();
+          saveState();
+          showToast(nextVal ? 'Tampilan ringkas aktif (semua kartu dilipat)' : 'Semua kartu dibuka kembali', false);
+        });
+      }
+
+      const btnOpenToolsMenu = document.getElementById('btnOpenToolsMenu');
+      const toolsMenuModal = document.getElementById('toolsMenuModal');
+      const btnCloseToolsMenu = document.getElementById('btnCloseToolsMenu');
+      if (btnOpenToolsMenu && toolsMenuModal) {
+        btnOpenToolsMenu.addEventListener('click', function () {
+          toolsMenuModal.classList.remove('hidden');
+        });
+      }
+      if (btnCloseToolsMenu && toolsMenuModal) {
+        btnCloseToolsMenu.addEventListener('click', function () {
+          toolsMenuModal.classList.add('hidden');
+        });
+      }
+      if (toolsMenuModal) {
+        toolsMenuModal.addEventListener('click', function (e) {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          if (btn.id === 'btnCloseToolsMenu' || btn.id === 'btnZoomOut' || btn.id === 'btnZoomIn' || btn.getAttribute('data-action') === 'set-zoom') {
+            return;
+          }
+          toolsMenuModal.classList.add('hidden');
+        });
+      }
+
+      // FAB & Quick Input Dialog Modal Controls (v12)
+      const fabOpenInput = document.getElementById('fabOpenInput');
+      const quickInputModal = document.getElementById('quickInputModal');
+      const btnCloseQuickInput = document.getElementById('btnCloseQuickInput');
+      if (fabOpenInput && quickInputModal) {
+        fabOpenInput.addEventListener('click', function () {
+          quickInputModal.classList.remove('hidden');
+          const ci = document.getElementById('chatInput');
+          if (ci) setTimeout(function () { ci.focus(); }, 60);
+        });
+      }
+      if (btnCloseQuickInput && quickInputModal) {
+        btnCloseQuickInput.addEventListener('click', function () {
+          quickInputModal.classList.add('hidden');
+        });
+      }
+
+      // Override applyMobileTabs visual classes so Bottom Nav stays clean
+      const origApplyMobileTabs = applyMobileTabs;
+      applyMobileTabs = function () {
+        origApplyMobileTabs();
+        updateMobileBottomNavHighlight();
+      };
+
+      // =========================================================================
+      // V11 POLISH: ZOOM IN/OUT SCALE & CHAT FILE ATTACHMENTS
+      // =========================================================================
+      let pendingAttachments = [];
+
+      function applyUiZoom(pct) {
+        const val = Math.max(50, Math.min(115, parseInt(pct || 100, 10) || 100));
+        state.uiZoom = val;
+        document.documentElement.style.fontSize = (val / 100 * 16) + 'px';
+        const lbl = document.getElementById('zoomPctLabel');
+        const slider = document.getElementById('inputZoomSlider');
+        if (lbl) lbl.textContent = val + '%';
+        if (slider) slider.value = String(val);
+      }
+
+      const zoomSlider = document.getElementById('inputZoomSlider');
+      if (zoomSlider) {
+        zoomSlider.addEventListener('input', function (e) {
+          applyUiZoom(e.target.value);
+          saveState();
+        });
+      }
+      const btnZOut = document.getElementById('btnZoomOut');
+      if (btnZOut) {
+        btnZOut.addEventListener('click', function () {
+          applyUiZoom((state.uiZoom || 100) - 5);
+          saveState();
+        });
+      }
+      const btnZIn = document.getElementById('btnZoomIn');
+      if (btnZIn) {
+        btnZIn.addEventListener('click', function () {
+          applyUiZoom((state.uiZoom || 100) + 5);
+          saveState();
+        });
+      }
+      document.addEventListener('click', function (e) {
+        const zBtn = e.target.closest('button[data-action="set-zoom"]');
+        if (zBtn) {
+          applyUiZoom(zBtn.getAttribute('data-zoom'));
+          saveState();
+          showToast('🔍 Ukuran tampilan diatur ke ' + state.uiZoom + '%', false);
+        }
+        const rmAtt = e.target.closest('button[data-action="remove-attachment"]');
+        if (rmAtt) {
+          const idx = parseInt(rmAtt.getAttribute('data-idx') || '-1', 10);
+          if (idx >= 0) {
+            pendingAttachments.splice(idx, 1);
+            renderAttachmentPreview();
+          }
+        }
+      });
+
+      function formatFileSizeShort(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function renderAttachmentPreview() {
+        const box = document.getElementById('chatAttachmentPreview');
+        if (!box) return;
+        if (pendingAttachments.length === 0) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        box.innerHTML = pendingAttachments.map(function (att, idx) {
+          return (
+            '<div class="inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-[11px] text-indigo-800 dark:text-indigo-200 max-w-[200px]">' +
+              (att.isImage && att.dataUrl
+                ? '<img src="' + escapeHtml(att.dataUrl) + '" alt="" class="w-6 h-6 rounded-lg object-cover shrink-0" />'
+                : '<span class="shrink-0">📎</span>') +
+              '<span class="truncate font-medium">' + escapeHtml(att.name) + '</span>' +
+              '<button type="button" data-action="remove-attachment" data-idx="' + idx + '" class="text-slate-400 hover:text-rose-600 font-bold ml-0.5 shrink-0">✕</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function compressImageFile(file, cb) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 800;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            cb(c.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = function () { cb(String(ev.target.result || '')); };
+          img.src = String(ev.target.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      const btnAttachFile = document.getElementById('btnAttachFile');
+      const chatFileInput = document.getElementById('chatFileInput');
+      if (btnAttachFile && chatFileInput) {
+        btnAttachFile.addEventListener('click', function () {
+          chatFileInput.click();
+        });
+        chatFileInput.addEventListener('change', function (e) {
+          const files = Array.from(e.target.files || []);
+          files.forEach(function (file) {
+            if (file.type && file.type.startsWith('image/')) {
+              compressImageFile(file, function (dataUrl) {
+                pendingAttachments.push({
+                  name: file.name,
+                  type: file.type,
+                  sizeLabel: formatFileSizeShort(file.size),
+                  isImage: true,
+                  dataUrl: dataUrl
+                });
+                renderAttachmentPreview();
+              });
+            } else {
+              if (file.size > 400 * 1024) {
+                showToast('File "' + file.name + '" > 400KB; dilampirkan sebagai referensi nama file.', false);
+                pendingAttachments.push({
+                  name: file.name,
+                  type: file.type || 'application/octet-stream',
+                  sizeLabel: formatFileSizeShort(file.size),
+                  isImage: false,
+                  dataUrl: ''
+                });
+                renderAttachmentPreview();
+              } else {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                  pendingAttachments.push({
+                    name: file.name,
+                    type: file.type || 'application/octet-stream',
+                    sizeLabel: formatFileSizeShort(file.size),
+                    isImage: false,
+                    dataUrl: String(ev.target.result || '')
+                  });
+                  renderAttachmentPreview();
+                };
+                reader.readAsDataURL(file);
+              }
+            }
+          });
+          chatFileInput.value = '';
+        });
+      }
+
+      applyUiZoom(state.uiZoom || 100);
 
       // Initial render
       renderAll(true);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dodeps-pwa-cache-v6';
+const CACHE_NAME = 'dodeps-pwa-cache-v12';
 const APP_SHELL = [
   './',
   './index.html',
